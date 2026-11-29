@@ -33,10 +33,12 @@
   font-size: var(--font-size-sm);
   line-height: var(--line-height-body);
   background-color: var(--color-auth-button);
+  color: var(--color-action-text);
 }
 
 .account-settings .account-settings__button:hover {
   background-color: var(--color-primary-hover);
+  color: var(--color-text-inverse);
 }
 
 .account-settings .account-settings__image-button {

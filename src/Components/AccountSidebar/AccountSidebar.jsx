@@ -1,28 +1,39 @@
 import { NavLink, useParams } from "react-router";
-import { useContext, useState } from "react";
+import { useContext, useEffect, useState } from "react";
 import { AuthContext } from "../../context/Context";
-import { shoperyIcons } from "../../data/data";
+import { zaytFieldIcons } from "../../data/zaytFieldIcons";
 import "./AccountSidebar.css";
 
 const accountLinks = [
-  { path: "orders", label: "Your Orders", icon: shoperyIcons.accountOrders },
-  { path: "setting", label: "Settings", icon: shoperyIcons.accountSettings },
-  { path: "address", label: "Address", icon: shoperyIcons.location },
-  { label: "Payment Method", icon: shoperyIcons.checkout },
+  { path: "orders", label: "Your Orders", icon: zaytFieldIcons.accountOrders },
+  { path: "setting", label: "Settings", icon: zaytFieldIcons.accountSettings },
+  { path: "address", label: "Address", icon: zaytFieldIcons.location },
+  { label: "Payment Method", icon: zaytFieldIcons.checkout },
   {
     path: "notification",
     label: "Notification",
-    icon: shoperyIcons.accountNotification,
+    icon: zaytFieldIcons.accountNotification,
   },
 ];
 
 function AccountSidebar() {
   const { id } = useParams();
   const { handleLogout } = useContext(AuthContext);
-  const LogoutIcon = shoperyIcons.accountLogout;
-  const MenuIcon = shoperyIcons.listView;
-  const CloseIcon = shoperyIcons.remove;
+  const LogoutIcon = zaytFieldIcons.accountLogout;
+  const MenuIcon = zaytFieldIcons.listView;
+  const CloseIcon = zaytFieldIcons.remove;
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
+  const closeDrawer = () => setIsDrawerOpen(false);
+
+  useEffect(() => {
+    if (!isDrawerOpen) return;
+    const tabletLayout = window.matchMedia("(min-width: 768px)");
+    function closeOnResize(event) {
+      if (event.matches) setIsDrawerOpen(false);
+    }
+    tabletLayout.addEventListener("change", closeOnResize);
+    return () => tabletLayout.removeEventListener("change", closeOnResize);
+  }, [isDrawerOpen]);
 
   return (
     <div className="account-sidebar-shell flex-shrink-0 ">
@@ -36,13 +47,14 @@ function AccountSidebar() {
       </button>
       {isDrawerOpen && (
         <div
-          className="offcanvas-backdrop fade show d-lg-none"
-          onClick={() => setIsDrawerOpen(false)}
+          className="offcanvas-backdrop fade show d-md-none"
+          onClick={closeDrawer}
         />
       )}
       <div
         id="account-sidebar-drawer"
         className={`offcanvas-md offcanvas-end account-sidebar__drawer${isDrawerOpen ? " show" : ""}`}
+        data-scroll-lock={isDrawerOpen ? "true" : undefined}
       >
         <div className="offcanvas-header  d-md-none gap-3">
           <h2 id="account-sidebar-title" className="account-sidebar__title">
@@ -51,7 +63,7 @@ function AccountSidebar() {
           <button
             type="button"
             className="account-sidebar__close d-inline-flex align-items-center justify-content-center ms-auto"
-            onClick={() => setIsDrawerOpen(false)}
+            onClick={closeDrawer}
           >
             <CloseIcon className="account-sidebar__icon" />
           </button>

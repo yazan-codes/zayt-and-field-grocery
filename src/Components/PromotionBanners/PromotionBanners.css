@@ -14,8 +14,12 @@
   background-color: var(--color-bg-dark);
 }
 
+.promotion-banner--countdown {
+  background-color: var(--color-primary);
+}
+
 .promotion-banner--discount {
-  background-color: var(--color-warning);
+  background-color: var(--color-brand-cream);
 }
 
 .promotion-banner__image {
@@ -29,28 +33,6 @@
   object-fit: cover;
   object-position: center;
   transition: transform 240ms ease;
-}
-
-.promotion-banner--countdown .promotion-banner__image {
-  top: 50%;
-  left: 50%;
-  width: 126.415%;
-  height: 79.104%;
-  transform: translate(-50%, -50%) rotate(-90deg);
-}
-
-.promotion-banner--price .promotion-banner__image {
-  top: -22.1%;
-  left: -102.33%;
-  width: 327.01%;
-  height: 172.54%;
-}
-
-.promotion-banner--discount .promotion-banner__image {
-  top: -65.2%;
-  left: -4.39%;
-  width: 230.29%;
-  height: 241.73%;
 }
 
 .promotion-banner__content {
@@ -185,15 +167,10 @@
   transform: scale(1.03);
 }
 
-.promotion-banner--countdown:hover .promotion-banner__image,
-.promotion-banner--countdown:focus-within .promotion-banner__image {
-  transform: translate(-50%, -50%) rotate(-90deg) scale(1.03);
-}
-
 .promotion-banner__button:hover,
 .promotion-banner__button:focus-visible {
-  background-color: var(--color-primary);
-  color: var(--color-text-inverse);
+  background-color: var(--color-action);
+  color: var(--color-action-text);
   box-shadow: var(--shadow-md);
   outline: none;
 }
@@ -204,8 +181,16 @@
 }
 
 @media (max-width: 1199.98px) {
+  .promotion-banner__content {
+    padding-top: var(--space-6);
+  }
+
   .promotion-banner__title {
     font-size: var(--font-size-h5);
+  }
+
+  .promotion-banner--countdown .promotion-banner__button {
+    margin-top: var(--space-3);
   }
 }
 
@@ -218,7 +203,7 @@
 
 @media (max-width: 359.98px) {
   .promotion-banner__content {
-    padding-top: var(--space-6);
+    padding-top: var(--space-4);
   }
 
   .promotion-banner__title {
@@ -238,6 +223,10 @@
   .promotion-banner--price .promotion-banner__button {
     width: 144px;
     margin-top: var(--space-4);
+  }
+
+  .promotion-banner--countdown .promotion-banner__button {
+    margin-top: var(--space-1);
   }
 }
 

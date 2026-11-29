@@ -1,23 +1,25 @@
 import { useContext } from "react";
-import { shoperyIcons } from "../../data/data";
+import { zaytFieldIcons } from "../../data/zaytFieldIcons";
 import "./WishlistPage.css";
+import Breadcrumb from "../../Components/Breadcrumb/Breadcrumb";
 import { Category_Product_Context } from "../../context/Context";
 import { Link } from "react-router";
+import { getAvailableStock, getMinimumQuantity } from "../../data/cartQuantity";
 
 
 
 // const socialItems = [
-//   { name: "Facebook", Icon: shoperyIcons.facebook, active: true },
-//   { name: "Twitter", Icon: shoperyIcons.twitter },
-//   { name: "Pinterest", Icon: shoperyIcons.pinterest },
-//   { name: "Instagram", Icon: shoperyIcons.instagram },
+//   { name: "Facebook", Icon: zaytFieldIcons.facebook, active: true },
+//   { name: "Twitter", Icon: zaytFieldIcons.twitter },
+//   { name: "Pinterest", Icon: zaytFieldIcons.pinterest },
+//   { name: "Instagram", Icon: zaytFieldIcons.instagram },
 // ];
 
 function WishlistProductRow({ product }) {
  let { RemoveFromFavorites, cartItems, handleAddToCart } = useContext(
    Category_Product_Context,
  );
-  const RemoveIcon = shoperyIcons.delete;
+  const RemoveIcon = zaytFieldIcons.delete;
   const discountedPrice = product.price - product.price * (product.discountPercentage / 100);
 
 
@@ -69,7 +71,7 @@ function WishlistProductRow({ product }) {
             type="button"
             disabled={
               cartItems.some((item) => item.id === product.id) ||
-              product.availabilityStatus === "Out of Stock"
+              getAvailableStock(product) < getMinimumQuantity(product)
             }
             onClick={() => handleAddToCart(product)}
           >
@@ -152,6 +154,7 @@ export default function WishlistPage() {
   );
   return (
     <main className="wishlist-view">
+      <Breadcrumb items={[{ label: "Wishlist" }]} />
       <section
         className="wishlist-view__content container"
       >

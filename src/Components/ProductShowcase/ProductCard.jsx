@@ -1,8 +1,9 @@
-import { Link, useNavigate } from "react-router";
-import { shoperyIcons } from "../../data/data";
+import { Link } from "react-router";
+import { zaytFieldIcons } from "../../data/zaytFieldIcons";
 import "./ProductCard.css";
 import { useContext } from "react";
 import { Category_Product_Context } from "../../context/Context";
+import { getAvailableStock, getMinimumQuantity } from "../../data/cartQuantity";
 
 const formatPrice = (value) => {
   if (value === undefined || value === null || value === "") return "";
@@ -16,10 +17,10 @@ function ProductCard({product}) {
 
 
 
-  const CartIcon = shoperyIcons.addToCart;
-  const WishlistIcon = shoperyIcons.wishlist;
-  const QuickViewIcon = shoperyIcons.quickView;
-  const RatingIcon = shoperyIcons.ratingStar;
+  const CartIcon = zaytFieldIcons.addToCart;
+  const WishlistIcon = zaytFieldIcons.wishlist;
+  const QuickViewIcon = zaytFieldIcons.quickView;
+  const RatingIcon = zaytFieldIcons.ratingStar;
 
 
 const {
@@ -37,11 +38,10 @@ const {
 
 const discountedPrice = price - price * (discountPercentage / 100);
   const isInCart = isProductInCart(id);
-  const navigate = useNavigate();
+  const isFavorite = favoriteProducts.includes(id);
 
 
   return (
-    <Link to={`/shop/${id}`} className="product-card__link">
       <article className="product-card h-100">
         <div className="product-card__media">
           {discountPercentage ? (
@@ -55,48 +55,43 @@ const discountedPrice = price - price * (discountPercentage / 100);
           <img
             className="product-card__image"
             src={thumbnail}
-            alt={title}
+            alt=""
             loading="lazy"
           />
 
           <div
-            className={`product-card__actions ${favoriteProducts.includes(id) ? "active" : ""}`}
-            onClick={(e) => {
-              e.preventDefault();
-              e.stopPropagation();
-            }}
+            className={`product-card__actions ${isFavorite ? "active" : ""}`}
           >
             {/*   `${favoriteProducts.includes(product.id) ? "active" : 'Add to'} wishlist` */}
             <button
-              className={`product-card__action ${favoriteProducts.includes(id) ? "active" : ""}`}
+              className={`product-card__action ${isFavorite ? "active" : ""}`}
               type="button"
-              //
               onClick={() => {
                 toggleFavorite(id);
               }}
             >
               <WishlistIcon />
             </button>
-            <button
+            <Link
               className="product-card__action"
-              type="button"
-              //
+              to={`/shop/${id}`}
             >
               <QuickViewIcon />
-            </button>
+            </Link>
           </div>
         </div>
 
         <div
-          className={`product-card__body${
-            isInCart ? " product-card__body--view-cart" : ""
-          }`}
+          className="product-card__body"
         >
-          <div className="product-card__details">
             {category ? (
               <p className="product-card__category">{category}</p>
             ) : null}
-            <h3 className="product-card__name">{title}</h3>
+            <h3 className="product-card__name">
+              <Link to={`/shop/${id}`} className="stretched-link" title={title}>
+                {title}
+              </Link>
+            </h3>
 
             <div
               className="product-card__price"
@@ -123,41 +118,29 @@ const discountedPrice = price - price * (discountPercentage / 100);
                 />
               ))}
             </div>
-          </div>
 
           {isInCart ? (
-            <button
+            <Link
               className="product-card_ViewCart d-inline-flex align-items-center justify-content-center gap-1"
-              type="button"
-              onClick={(e) => {
-                e.preventDefault();
-                e.stopPropagation();
-                navigate("/shopping-cart");
-              }}
+              to="/shopping-cart"
+              title="View cart"
             >
               <CartIcon />
               <span>View Cart</span>
-            </button>
+            </Link>
           ) : (
             <button
               // is-active
               className="product-card__cart"
               type="button"
-              onClick={(e) => {
-                e.preventDefault();
-                e.stopPropagation();
-                // console.log("Add to cart clicked for product :", {
-                //   ...product,
-                //   quantity:0 });
-                handleAddToCart(product);
-              }}
+              disabled={getAvailableStock(product) < getMinimumQuantity(product)}
+              onClick={() => handleAddToCart(product)}
             >
               <CartIcon />
             </button>
           )}
         </div>
       </article>
-    </Link>
   );
 }
 

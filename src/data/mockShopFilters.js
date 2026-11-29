@@ -2,7 +2,7 @@ export const mockShopToolbarData = {
   defaultSort: "latest",
   sortOptions: [
     { value: "latest", label: "Latest" },
-    { value: "popular", label: "Most Popular" },
+    { value: "rating-high", label: "Top Rated" },
     { value: "price-low", label: "Price: Low to High" },
   ],
 };

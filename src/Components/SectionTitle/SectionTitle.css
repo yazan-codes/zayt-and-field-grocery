@@ -1,3 +1,7 @@
+.section-title h2 {
+  font-family: var(--font-brand);
+}
+
 .section-title__dots {
   
   

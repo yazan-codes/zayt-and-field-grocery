@@ -26,7 +26,7 @@ function Home() {
   let featuredProducts = products
     .filter((product) => product.rating >= 4.5)
     .sort((a, b) => b.rating - a.rating)
-    .slice(0, 5);
+    .slice(0, 4);
   //  اعلى تقييم
   const topRated = [...products]
     .sort((a, b) => b.rating - a.rating)
@@ -40,7 +40,7 @@ function Home() {
     .sort((a, b) => a.stock - b.stock)
     .slice(0, 3);
 
-let newestProducts = products.slice(-5);
+  const newestProducts = products.slice(-5).slice(0, 4);
 
 
 
@@ -86,7 +86,7 @@ let newestProducts = products.slice(-5);
         <div className="pt-5">
           <SectionTitle title="Newest Products" />
         </div>
-        <ProductShowcase productShow={newestProducts} />
+        <ProductShowcase productShow={newestProducts} fourColumns />
       </div>
 
 

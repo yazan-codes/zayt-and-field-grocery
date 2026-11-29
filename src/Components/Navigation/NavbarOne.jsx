@@ -1,5 +1,5 @@
 // import { Link } from "react-router";
-import { shoperyIcons } from "../../data/data";
+import { zaytFieldIcons } from "../../data/zaytFieldIcons";
 import { useEffect, useRef, useState } from "react";
 import "./Navigation.css";
 
@@ -7,8 +7,8 @@ import "./Navigation.css";
 function NavBarOne() {
 
 
-  const LocationIcon = shoperyIcons.location;
-  const ArrowDown = shoperyIcons.IoIosArrowDown;
+  const LocationIcon = zaytFieldIcons.location;
+  const ArrowDown = zaytFieldIcons.IoIosArrowDown;
 
   // let a = ""
 

@@ -14,7 +14,7 @@
 .about-feature__icon svg { width: var(--space-10); height: var(--space-10); }
 .about-feature h3 { font-size: var(--font-size-lg); font-weight: var(--font-weight-medium); line-height: var(--line-height-body); margin-bottom: var(--space-2); }
 .about-feature p { font-size: var(--font-size-sm); color: var(--gray-400); }
-.about-delivery { padding-top: var(--space-20); }
+.about-delivery { padding-block: var(--space-20) var(--space-10); }
 .about-delivery h2 { font-size: var(--font-size-h2); line-height: var(--line-height-tight); margin-bottom: var(--space-6); }
 .about-delivery__copy > p { margin-bottom: var(--space-5); }
 .about-delivery ul { display: flex; flex-direction: column; gap: var(--space-4); margin-bottom: var(--space-8); }
@@ -42,7 +42,7 @@
 .about-team__info p { font-size: var(--font-size-sm); color: var(--color-text-subtle); }
 .about-team__controls { margin-top: var(--space-4); }
 .about-team__arrow { width: var(--button-height-md); height: var(--button-height-md); display: grid; place-items: center; border-radius: var(--radius-circle); background: var(--color-bg-page); border: 1px solid var(--color-border-light); }
-.about-team__arrow:hover, .about-team__arrow:focus-visible { background: var(--color-primary); color: var(--color-text-inverse); }
+.about-team__arrow:hover, .about-team__arrow:focus-visible { background: var(--color-action); color: var(--color-action-text); }
 .about-page .client-testimonials { background: var(--color-bg-muted); }
 .about-page .client-testimonials__header { min-height: 0; }
 .about-page .client-testimonials__title { font-size: var(--font-size-h2); }
@@ -53,7 +53,9 @@
   .about-intro__image { width: var(--about-hero-width); max-width: none; }
   .about-delivery__copy { width: var(--about-delivery-copy-width); }
   .about-delivery .col-lg-7 { flex: 1; min-width: 0; }
-  .about-delivery__visual { width: var(--about-delivery-image-width); }
+  .about-delivery__visual {
+    width: min(var(--about-delivery-image-width), calc(100% + (100vw - var(--container-width)) / 2 - var(--space-6)));
+  }
 }
 @media (min-width: 1600px) {
   .about-team__controls { margin: 0; }
@@ -63,5 +65,5 @@
 }
 @media (min-width: 992px) and (max-width: 1399.98px) { .about-features h2, .about-intro h1 { font-size: var(--font-size-h3); } .about-feature { gap: var(--space-2); } .about-feature__icon { width: var(--space-12); height: var(--space-12); } .about-feature__icon svg { width: var(--space-6); height: var(--space-6); } .about-feature h3 { font-size: var(--font-size-md); } .about-delivery h2 { font-size: var(--font-size-h3); } }
 @media (max-width: 991.98px) { .about-features__farmer { position: relative; left: auto; width: 100%; height: auto; max-height: var(--about-feature-height); object-fit: contain; } .about-features__landscape { width: 100%; height: auto; bottom: auto; aspect-ratio: var(--about-farmer-ratio); max-height: var(--about-feature-height); } .about-features__copy { padding-block: var(--space-12); } .about-team__card { flex-basis: calc((100% - var(--space-6)) / 2); } .about-delivery__visual { max-width: 100%; } }
-@media (max-width: 575.98px) { .about-intro, .about-team { padding-block: var(--space-12); } .about-intro h1, .about-features h2 { font-size: var(--font-size-h4); } .about-delivery h2, .about-team__heading h2, .about-page .client-testimonials__title { font-size: var(--font-size-h5); } .about-intro p { font-size: var(--font-size-md); } .about-delivery { padding-top: var(--space-12); } .about-team__card { flex-basis: 100%; } .about-page .client-testimonials__title { font-size: var(--font-size-h6); } }
+@media (max-width: 575.98px) { .about-intro, .about-team { padding-block: var(--space-12); } .about-intro h1, .about-features h2 { font-size: var(--font-size-h4); } .about-delivery h2, .about-team__heading h2, .about-page .client-testimonials__title { font-size: var(--font-size-h5); } .about-intro p { font-size: var(--font-size-md); } .about-delivery { padding-block: var(--space-12) var(--space-8); } .about-team__card { flex-basis: 100%; } .about-page .client-testimonials__title { font-size: var(--font-size-h6); } }
 @media (prefers-reduced-motion: reduce) { .about-team__social { transition: none; } }

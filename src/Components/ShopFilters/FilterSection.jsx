@@ -1,6 +1,6 @@
-import { shoperyIcons } from "../../data/data";
+import { zaytFieldIcons } from "../../data/zaytFieldIcons";
 
-const ChevronIcon = shoperyIcons.dropdown;
+const ChevronIcon = zaytFieldIcons.dropdown;
 
 function FilterSection({ id, title,show,handelShow, children, className = "" }) {
 

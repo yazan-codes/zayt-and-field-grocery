@@ -1,58 +1,95 @@
 import { useContext, useState } from "react";
-import { shoperyIcons } from "../../data/data";
+import { zaytFieldIcons } from "../../data/zaytFieldIcons";
+import { calculateCartSubtotal } from "../../data/orderPricing";
 import "./Navigation.css";
-import { Link, useNavigate } from "react-router";
+import { Link, useLocation, useMatch, useNavigate } from "react-router";
 import { AuthContext, Category_Product_Context } from "../../context/Context";
+import useDesktopLayout from "../../hooks/useDesktopLayout";
 
 function NavbarTwo() {
-  const LeafIcon = shoperyIcons.leaf;
-  const SearchIcon = shoperyIcons.search;
-  const WishlistIcon = shoperyIcons.wishlist;
-  const CartIcon = shoperyIcons.cart;
-  const MenuIcon = shoperyIcons.listView;
-  const CloseIcon = shoperyIcons.remove;
-  const Account = shoperyIcons.account;
-  const AccountChevron = shoperyIcons.dropdown;
-  const LogoutIcon = shoperyIcons.next;
-  // const DropdownIcon = shoperyIcons.dropdown;
-  const PhoneIcon = shoperyIcons.phone;
+  const SearchIcon = zaytFieldIcons.search;
+  const WishlistIcon = zaytFieldIcons.wishlist;
+  const CartIcon = zaytFieldIcons.cart;
+  const MenuIcon = zaytFieldIcons.listView;
+  const CloseIcon = zaytFieldIcons.remove;
+  const Account = zaytFieldIcons.account;
+  const AccountChevron = zaytFieldIcons.dropdown;
+  const LogoutIcon = zaytFieldIcons.next;
+  // const DropdownIcon = zaytFieldIcons.dropdown;
+  const PhoneIcon = zaytFieldIcons.phone;
 
 
    let { user, handleLogout } = useContext(AuthContext);
    
 
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
+  const isDesktop = useDesktopLayout();
+  const drawerOpen = isDrawerOpen && !isDesktop;
+  const closeDrawer = () => setIsDrawerOpen(false);
+
+  
+  const navigate = useNavigate();
+  const { pathname, search } = useLocation();
+  const isShopPage = useMatch("/shop") !== null;
+  const shopQuery = isShopPage ? new URLSearchParams(search).get("q") ?? "" : "";
+
+  function handleProductSearch(event) {
+    event.preventDefault();
+    const query = new FormData(event.currentTarget).get("q").trim();
+    const params = new URLSearchParams(isShopPage ? search : "");
+
+    if (query) params.set("q", query);
+    else params.delete("q");
+
+    navigate({ pathname: "/shop", search: params.toString() });
+    closeDrawer();
+  }
+
   let navbarLinks = [
     { name: "Home", href: "/" },
     { name: "Shop", href: "/shop" },
-    { name: "Pages", href: "/pages" },
+    { name: "FAQs", href: "/faqs" },
 
     { name: "Blog", href: "/blog" },
 
-    { name: "About Us", href: "/about-us" },
+    { name: "About Us", href: "/about-us", alias: "/about" },
 
-    { name: "Contact Us", href: "/contact-us" },
+    { name: "Contact Us", href: "/contact-us", alias: "/contact" },
   ];
 
+  function isCurrentPage(link) {
+    return pathname === link.href
+      || pathname === link.alias
+      || pathname.startsWith(`${link.href}/`);
+  }
+
    let { cartItems, favoriteProducts } = useContext(Category_Product_Context);
+  const cartTotal = calculateCartSubtotal(cartItems ?? []).toLocaleString("en-US", {
+    style: "currency",
+    currency: "USD",
+  });
 
   return (
     <nav className="navbar-two">
-      <div className="container d-flex align-items-center justify-content-between gap-2 gap-sm-4">
+      <div className="container d-flex flex-wrap flex-lg-nowrap align-items-center justify-content-between gap-2 gap-sm-4">
         <Link
           className="navbar-two__brand d-flex align-items-center gap-2"
           to="/"
         >
-          <LeafIcon className="navbar-two__brand-icon" />
-          <span className="navbar-two__brand-name">Shopery</span>
+          <img className="navbar-two__brand-icon" src="/images/zayt-field/mark.png" alt="" />
+          <span className="navbar-two__brand-name">Zayt &amp; Field</span>
         </Link>
         <form
-          className="navbar-two__search input-group d-none d-lg-flex"
+          className="navbar-two__search input-group order-3 order-lg-0"
+          onSubmit={handleProductSearch}
         >
           <input
+            key={shopQuery}
+            name="q"
             className="form-control navbar-two__search-input"
             type="search"
-            placeholder="Search"
+            placeholder="Search products"
+            defaultValue={shopQuery}
           />
           <button
             className="navbar-two__search-button"
@@ -61,19 +98,18 @@ function NavbarTwo() {
             <SearchIcon />
           </button>
         </form>
-        <div className="navbar-two__tools d-flex flex-row align-items-center gap-2 gap-sm-3">
-          <div className="navbar-two__actions d-flex align-items-center gap-2 gap-sm-3">
+        <div className="navbar-two__tools d-flex flex-row align-items-center gap-1 gap-sm-3">
+          <div className="navbar-two__actions d-flex align-items-center gap-1 gap-sm-3">
             <Link to="/my-wishlist">
-              <button
+              <span
                 className="navbar-two__icon-button"
-                type="button"
               >
                 {/*  asdasDASDsaSAdasDSA */}
                 <WishlistIcon />
                 <span className="navbar-two__badge">
                   {favoriteProducts ? favoriteProducts.length : 0}
                 </span>
-              </button>
+              </span>
             </Link>
 
             {user ? (
@@ -104,7 +140,7 @@ function NavbarTwo() {
                   <button
                     className="navbar-two__account-item navbar-two__account-logout d-flex align-items-center gap-2 w-100"
                     type="button"
-                    onClick={handleLogout}
+                    onClick={() => handleLogout()}
                   >
                     <LogoutIcon />
                     <span>Log out</span>
@@ -127,18 +163,17 @@ function NavbarTwo() {
             />
             <Link to="/shopping-cart">
               <div className="d-flex gap-3">
-                <button
+                <span
                   className="navbar-two__icon-button"
-                  type="button"
                 >
                   <CartIcon />
                   <span className="navbar-two__badge">
                     {cartItems ? cartItems.length : 0}
                   </span>
-                </button>
+                </span>
                 <div className="navbar-two__cart-total d-none d-sm-block">
                   <span className="navbar-two__cart-label">Shopping cart:</span>
-                  <strong>$57.00</strong>
+                  <strong>{cartTotal}</strong>
                 </div>
               </div>
             </Link>
@@ -147,7 +182,7 @@ function NavbarTwo() {
           <button
             className="navbar-two__mobile-trigger d-lg-none"
             type="button"
-            onClick={() => setIsDrawerOpen(!isDrawerOpen)}
+            onClick={() => setIsDrawerOpen(true)}
           >
             <MenuIcon />
           </button>
@@ -163,8 +198,8 @@ function NavbarTwo() {
                   <li key={link.name}>
                     <Link
                       to={link.href}
-                      className="navbar-two__menu-link navbar-two__menu-link--active d-flex align-items-center gap-1"
-                      href="/"
+                      className="navbar-two__menu-link d-flex align-items-center gap-1"
+                      data-current={isCurrentPage(link) ? "page" : undefined}
                     >
                       <span>{link.name}</span>
                       {/* <DropdownIcon
@@ -175,49 +210,54 @@ function NavbarTwo() {
                 );
               })}
             </ul>
-            <Link
+            <a
               className="navbar-two__phone d-none d-lg-flex align-items-center gap-2"
               href="tel:+12195550114"
             >
               <PhoneIcon />
               <span>(219) 555-0114</span>
-            </Link>
+            </a>
           </div>
         </div>
       </div>
       
         {/* nav on phone */}
       <div
-        className={`navbar-two__drawer-overlay ${isDrawerOpen ? "is-open" : ""}`}
-        onClick={() => setIsDrawerOpen(false)}
+        className={`navbar-two__drawer-overlay ${drawerOpen ? "is-open" : ""}`}
+        onClick={closeDrawer}
       />
 
       <aside
         id="navbar-two-mobile-drawer"
-        className={`navbar-two__drawer ${isDrawerOpen ? "is-open" : ""}`}
+        className={`navbar-two__drawer ${drawerOpen ? "is-open" : ""}`}
+        data-scroll-lock={drawerOpen ? "true" : undefined}
       >
         <div className="navbar-two__drawer-header d-flex align-items-center justify-content-between gap-3">
           <Link
             className="navbar-two__brand d-flex align-items-center gap-2"
             to="/"
+            onClick={closeDrawer}
           >
-            <LeafIcon className="navbar-two__brand-icon" />
-            <span className="navbar-two__brand-name">Shopery</span>
+            <img className="navbar-two__brand-icon" src="/images/zayt-field/mark.png" alt="" />
+            <span className="navbar-two__brand-name">Zayt &amp; Field</span>
           </Link>
           <button
             className="navbar-two__drawer-close"
             type="button"
-            onClick={() => setIsDrawerOpen(false)}
+            onClick={closeDrawer}
           >
             <CloseIcon />
           </button>
         </div>
 
-        <form className="navbar-two__drawer-search input-group">
+        <form className="navbar-two__drawer-search input-group" onSubmit={handleProductSearch}>
           <input
+            key={shopQuery}
+            name="q"
             className="form-control navbar-two__drawer-search-input"
             type="search"
             placeholder="Search for products"
+            defaultValue={shopQuery}
           />
           <button
             className="navbar-two__drawer-search-button"
@@ -234,10 +274,10 @@ function NavbarTwo() {
                 <Link
                   className="navbar-two__drawer-link d-flex align-items-center justify-content-between gap-3"
                   to={link.href}
-                  onClick={() => setIsDrawerOpen(false)}
+                  data-current={isCurrentPage(link) ? "page" : undefined}
+                  onClick={closeDrawer}
                 >
                   <span>{link.name}</span>
-                  {/* <DropdownIcon /> */}
                 </Link>
               </li>
             );

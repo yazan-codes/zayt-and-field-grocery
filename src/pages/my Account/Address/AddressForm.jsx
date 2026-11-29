@@ -28,7 +28,16 @@ function AddressForm({
   handelSaveEdit,
   isEditing,
   setIsEditing,
+  savingAddress,
+  saveAddressError,
 }) {
+  function closeForm() {
+    if (savingAddress) return;
+    handleOnShow(false);
+    setIsEditing(false);
+    createEmptyAddress();
+  }
+
   function handleData({ name, value }) {
     setData((d) => {
       return { ...d, [name]: value };
@@ -37,9 +46,8 @@ function AddressForm({
 
   function handleSaveAddress() {
     console.log(data);
-    handleOnShow(false);
+    
     addressInfromation(data);
-    createEmptyAddress()
   }
 
   return (
@@ -47,13 +55,14 @@ function AddressForm({
       {onShow && <div className="modal-backdrop show" />}
       <div
         className={`account-address__modal modal   ${onShow ? "d-block  " : ""} `}
+        data-scroll-lock={onShow ? "true" : undefined}
       >
         <div className="modal-dialog modal-dialog-centered modal-dialog-scrollable">
           <div className="account-address__modal-content modal-content">
             <div className="modal-header gap-3">
               <div>
                 <h2 className="account-address__modal-title">
-                  New Shipping Address
+                  {isEditing ? "Edit Shipping Address" : "New Shipping Address"}
                 </h2>
                 <p className="account-address__hint mt-2">
                   Save an address for your order delivery.
@@ -62,11 +71,8 @@ function AddressForm({
               <button
                 className="account-address__text-button ms-auto"
                 type="button"
-                onClick={() => {
-                  handleOnShow(false);
-                  setIsEditing(false);
-                  createEmptyAddress();
-                }}
+                disabled={savingAddress}
+                onClick={closeForm}
               >
                 Close
               </button>
@@ -76,17 +82,16 @@ function AddressForm({
                 id="account-address-form"
                 onSubmit={(e) => {
                   e.preventDefault();
+                  if (savingAddress) return;
                   if (isEditing) {
                     handelSaveEdit(data);
-                    setIsEditing(false);
-                    createEmptyAddress();
                   }else{
                   handleSaveAddress();
 
                   }
                 }}
               >
-                <fieldset>
+                <fieldset disabled={savingAddress}>
                   <div className="row g-3">
                     {fields.map((field) => (
                       <FormField
@@ -155,16 +160,16 @@ function AddressForm({
                   </div>
                 </fieldset>
               </form>
+              {saveAddressError && (
+                <p className="account-address__error mt-3 mb-0">{saveAddressError}</p>
+              )}
             </div>
             <div className="modal-footer">
               <button
                 className="account-address__button"
                 type="button"
-                onClick={() => {
-                  handleOnShow(false);
-                  setIsEditing(false);
-                  createEmptyAddress();
-                }}
+                disabled={savingAddress}
+                onClick={closeForm}
               >
                 Cancel
               </button>
@@ -173,22 +178,24 @@ function AddressForm({
                   className="account-address__button account-address__button--primary"
                   type="submit"
                   form="account-address-form"
+                  disabled={savingAddress}
                   // onClick={() => {
                   //   handelSaveEdit(data);
                   //   setIsEditing(false);
                   //   createEmptyAddress();
                   // }}
                 >
-                  Edit Address
+                  {savingAddress ? "Saving..." : "Edit Address"}
                 </button>
               ) : (
                 <button
                   className="account-address__button account-address__button--primary"
                   type="submit"
                   form="account-address-form"
+                  disabled={savingAddress}
                   // onClick={handleSaveAddress}
                 >
-                  Save Address
+                  {savingAddress ? "Saving..." : "Save Address"}
                 </button>
               )}
             </div>

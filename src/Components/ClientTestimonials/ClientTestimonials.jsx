@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { shoperyIcons } from "../../data/data";
+import { zaytFieldIcons } from "../../data/zaytFieldIcons";
 import { clientTestimonialSlides } from "../../data/mockClientTestimonials";
 import TestimonialCard from "./TestimonialCard";
 import "./ClientTestimonials.css";
@@ -12,8 +12,8 @@ function ClientTestimonials({
   const [activeSlide, setActiveSlide] = useState(
     Math.min(2, slides.length - 1),
   );
-  const PreviousIcon = shoperyIcons.previous;
-  const NextIcon = shoperyIcons.next;
+  const PreviousIcon = zaytFieldIcons.previous;
+  const NextIcon = zaytFieldIcons.next;
 
   if (!slides.length) {
     return null;

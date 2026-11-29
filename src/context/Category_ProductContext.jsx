@@ -1,8 +1,14 @@
+import { API_BASE_URL } from "../data/apiBaseUrl";
 import { useEffect, useState } from "react";
+import { toast } from "react-toastify";
+import { toastIcons } from "../data/toastIcons.js";
 import { Category_Product_Context } from "./Context";
+import { restoreCartItemImages } from "../data/productImages.js";
+import { getAvailableStock, getMinimumQuantity, isValidCartQuantity } from "../data/cartQuantity";
 
-
-
+function isProductId(id) {
+  return typeof id === "string" || typeof id === "number";
+}
 
 export default function Category_ProductContext({children}){
   let [products, setProducts] = useState([]);
@@ -12,7 +18,7 @@ export default function Category_ProductContext({children}){
   useEffect(() => {
     async function fetchProdect() {
       try {
-        let response = await fetch("http://localhost:3000/products");
+        let response = await fetch(`${API_BASE_URL}/products`);
         if (!response.ok) {
           throw new Error("Failed to fetch products");
         }
@@ -37,7 +43,7 @@ export default function Category_ProductContext({children}){
     async function dataCategory() {
       try {
         let responseDataCategory = await fetch(
-          "http://localhost:3000/categories",
+          `${API_BASE_URL}/categories`,
         );
         if (!responseDataCategory.ok) {
           throw new Error("Failed to fetch products");
@@ -57,34 +63,61 @@ export default function Category_ProductContext({children}){
 
   // Add to Cart
 
-  let [cartItems, setCartItems] = useState(()=>{
-    let saved = localStorage.getItem("cartItems");
-    return saved ? JSON.parse(saved) : [];
+  const [cartItems, setCartItems] = useState(() => {
+    try {
+      const saved = localStorage.getItem("cartItems");
+      if (!saved) return [];
+
+      const items = JSON.parse(saved);
+      if (!Array.isArray(items)) return [];
+
+      const validItems = items.filter((item) =>
+        item && isProductId(item.id) &&
+        typeof item.title === "string" && Number.isFinite(item.price) &&
+        Number.isSafeInteger(item.quantity) && item.quantity > 0
+      );
+      return validItems.map(restoreCartItemImages);
+    } catch {
+      return [];
+    }
   });
 
   useEffect(() => {
-    localStorage.setItem("cartItems", JSON.stringify(cartItems));
-  }, [cartItems])
+    try {
+      localStorage.setItem("cartItems", JSON.stringify(cartItems));
+    } catch {
+      // The cart still works in memory when storage is unavailable.
+    }
+  }, [cartItems]);
 
-  function handleAddToCart(product, count = 1) {
-    setCartItems((prevItems) => {
-      let existingItem = prevItems.find((item) => item.id === product.id);
+  function handleAddToCart(product, count = getMinimumQuantity(product)) {
+    if (!Number.isSafeInteger(count) || count < 1) return;
 
-      if (existingItem) {
-        return prevItems.map((item) => {
-          // if (item.id === product.id) {
-          //   return { ...item, quantity: item.quantity + count };
-          // } else {
-          //   return item;
-          // }
-          return item.id === product.id
-            ? { ...item, quantity: item.quantity + count }
-            : item;
-        });
-      }
+    const existingItem = cartItems.find((item) => item.id === product.id);
+    const quantity = (existingItem?.quantity ?? 0) + count;
+    if (!isValidCartQuantity(product, quantity)) {
+      toast.warn("The requested quantity is unavailable.", {
+        toastId: `cart-stock-${product.id}`,
+        icon: toastIcons.stockUnavailable,
+      });
+      return;
+    }
 
-      return [...prevItems, { ...product, quantity: count }];
-    });
+    if (existingItem) {
+      setCartItems(cartItems.map((item) =>
+        item.id === product.id ? { ...item, ...product, quantity } : item
+      ));
+    } else {
+      setCartItems([...cartItems, { ...product, quantity }]);
+    }
+
+    const toastId = `cart-added-${product.id}`;
+    const message = `Added to cart · Quantity: ${quantity}`;
+    if (toast.isActive(toastId)) {
+      toast.update(toastId, { render: message, delay: 0 });
+    } else {
+      toast.success(message, { toastId, icon: toastIcons.cartAdded });
+    }
   }
 
   function isProductInCart(productId) {
@@ -92,55 +125,89 @@ export default function Category_ProductContext({children}){
   }
 
   function IncreaseQuantity(item) {
-    setCartItems(
-      cartItems.map((product) => {
-        return product.id === item.id
-          ? { ...item, quantity: item.quantity + 1 }
-          : product;
+    setCartItems((currentItems) =>
+      currentItems.map((product) => {
+        if (product.id !== item.id) return product;
+        const quantity = Math.max(getMinimumQuantity(product), product.quantity + 1);
+        return isValidCartQuantity(product, quantity) ? { ...product, quantity } : product;
       }),
     );
   }
   function DecreaseQuantity(item) {
-    setCartItems(
-      cartItems.map((product) => {
-        return product.id === item.id
-          ? { ...item, quantity: item.quantity > 1 ? item.quantity - 1 : 1 }
-          : product;
+    setCartItems((currentItems) =>
+      currentItems.map((product) => {
+        if (product.id !== item.id) return product;
+        const quantity = Math.min(product.quantity - 1, getAvailableStock(product));
+        return isValidCartQuantity(product, quantity) ? { ...product, quantity } : product;
       }),
     );
   }
 
   function RemoveProductFromCart(product) {
-    setCartItems(
-      cartItems.filter((item) => {
-        return item.id !== product.id;
-      }),
+    if (!isProductInCart(product.id)) return;
+
+    setCartItems((currentItems) =>
+      currentItems.filter((item) => item.id !== product.id)
     );
+    toast.success("Product removed from your cart.", {
+      toastId: `cart-removed-${product.id}`,
+      icon: toastIcons.cartRemoved,
+    });
   }
 
   // Add to favorites
 
-  let [favoriteProducts, setFavoriteProducts] = useState(() => {
-    const saved = localStorage.getItem("favoriteProducts");
-    return saved ? JSON.parse(saved) : [];
+  const [favoriteProducts, setFavoriteProducts] = useState(() => {
+    try {
+      const saved = localStorage.getItem("favoriteProducts");
+      if (!saved) return [];
+
+      const ids = JSON.parse(saved);
+      if (!Array.isArray(ids)) return [];
+      return ids.filter(isProductId);
+    } catch {
+      return [];
+    }
   });
 
   useEffect(() => {
-    localStorage.setItem("favoriteProducts", JSON.stringify(favoriteProducts));
+    try {
+      localStorage.setItem("favoriteProducts", JSON.stringify(favoriteProducts));
+    } catch {
+      // Favorites still work in memory when storage is unavailable.
+    }
   }, [favoriteProducts]);
 
   function toggleFavorite(itemProductId) {
-    setFavoriteProducts((prevFavorites) => {
-      if (prevFavorites.includes(itemProductId)) {
-        return prevFavorites.filter((id) => id !== itemProductId);
-      } else {
-        return [...prevFavorites, itemProductId];
-      }
-    });
+    if (favoriteProducts.includes(itemProductId)) {
+      RemoveFromFavorites(itemProductId);
+      return;
+    }
+
+    setFavoriteProducts((favorites) =>
+      favorites.includes(itemProductId) ? favorites : [...favorites, itemProductId]
+    );
+    notifyWishlistChange(itemProductId, true);
   }
 
   function RemoveFromFavorites(itemProductId) {
-    setFavoriteProducts(favoriteProducts.filter((id) => id !== itemProductId));
+    if (!favoriteProducts.includes(itemProductId)) return;
+
+    setFavoriteProducts((favorites) =>
+      favorites.filter((id) => id !== itemProductId),
+    );
+    notifyWishlistChange(itemProductId, false);
+  }
+
+  function notifyWishlistChange(productId, isFavorite) {
+    const toastId = `wishlist-${productId}`;
+    const message = isFavorite ? "Product added to your wishlist." : "Product removed from your wishlist.";
+    const icon = isFavorite ? toastIcons.wishlistAdded : toastIcons.wishlistRemoved;
+    if (toast.isActive(toastId)) {
+      toast.update(toastId, { render: message, icon, delay: 0 });
+    } else {
+      toast.success(message, { toastId, icon });
+    }
   }
   const wishlistProducts = products.filter((product) =>
     favoriteProducts.includes(product.id),

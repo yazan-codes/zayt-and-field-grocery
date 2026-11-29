@@ -1,20 +1,22 @@
 import { Link } from "react-router";
-import { shoperyIcons } from "../../data/data";
+import { zaytFieldIcons } from "../../data/zaytFieldIcons";
 import { formatBlogDate } from "../../data/blogData";
 import BlogMeta from "./BlogMeta";
 
-const ArrowIcon = shoperyIcons.next;
-const PlayIcon = shoperyIcons.play;
+const ArrowIcon = zaytFieldIcons.next;
 
 export default function BlogCard({ post }) {
   return <article className="blog-card card h-100">
     <Link className="blog-card__visual" to={`/blog/${post.id}`}>
-      <img src={post.image} alt={post.imageAlt} loading="lazy" />
+      <img
+        src={post.image}
+        alt={post.imageAlt}
+        loading="lazy"
+      />
       <time className="blog-card__date" dateTime={post.date}>
         <strong>{formatBlogDate(post.date, { day: "numeric" })}</strong>
         <span>{formatBlogDate(post.date, { month: "short" })}</span>
       </time>
-      {post.hasVideoPreview && <span className="blog-card__play"><PlayIcon /></span>}
     </Link>
     <div className="blog-card__body card-body">
       <BlogMeta post={post} />

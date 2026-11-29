@@ -1,8 +1,8 @@
-import { shoperyIcons } from "../../data/data";
+import { zaytFieldIcons } from "../../data/zaytFieldIcons";
 import "./ShopToolbar.css";
 
-const FilterControlsIcon = shoperyIcons.filterControls;
-const DropdownIcon = shoperyIcons.dropdown;
+const FilterControlsIcon = zaytFieldIcons.filterControls;
+const DropdownIcon = zaytFieldIcons.dropdown;
 
 function ShopToolbar({
   sortOptions,
@@ -59,9 +59,11 @@ function ShopToolbar({
               </span>
             </div>
 
-            <p className="shop-toolbar__results">
-              <strong>{NumberResults}</strong> Results Found
-            </p>
+            {NumberResults !== null && (
+              <p className="shop-toolbar__results">
+                <strong>{NumberResults}</strong> Results Found
+              </p>
+            )}
           </div>
         </div>
       </div>

@@ -1,10 +1,10 @@
 import { useRef } from "react";
 import { aboutCopy, aboutTeam } from "../../data/aboutData";
-import { shoperyIcons } from "../../data/data";
+import { zaytFieldIcons } from "../../data/zaytFieldIcons";
 import SocialButtons from "../SocialButtons/SocialButtons";
 
-const PreviousIcon = shoperyIcons.previous;
-const NextIcon = shoperyIcons.next;
+const PreviousIcon = zaytFieldIcons.previous;
+const NextIcon = zaytFieldIcons.next;
 
 export default function TeamSection() {
   const track = useRef(null);

@@ -27,6 +27,22 @@
         "smsUpdates": false
       },
       "password": "123"
+    },
+    {
+      "id": "ApXFHMuOpVQ",
+      "firstName": "yazan",
+      "lastName": "ali",
+      "email": "yazan@example.test",
+      "password": "123456"
+    },
+    {
+      "id": "iYzVQpD7G0w",
+      "firstName": "yazan",
+      "lastName": "Aed",
+      "email": "yazancodes@gmail.com",
+      "password": "12345",
+      "phone": "0567311241",
+      "defaultAddressId": "35ZaHlcVruM"
     }
   ],
   "products": [
@@ -45,7 +61,7 @@
         "apples",
         "fresh"
       ],
-      "brand": "Shopery Organics",
+      "brand": "Zayt & Field Organics",
       "sku": "SHP-FV-0001",
       "weight": 1,
       "dimensions": {
@@ -73,10 +89,10 @@
         "barcode": "8601000000001",
         "qrCode": "https://dummyjson.com/qr-code?data=SHP-FV-0001"
       },
-      "thumbnail": "/images/green-apples-with-leaf-large.jpg",
+      "thumbnail": "/images/zayt-field/products/01.webp",
       "images": [
-        "/images/green-apples-with-leaf-large.jpg",
-        "/images/green-apples-isolated-02.jpg"
+        "/images/zayt-field/products/01.webp",
+        "/images/zayt-field/products/01-2.webp"
       ]
     },
     {
@@ -94,7 +110,7 @@
         "tropical",
         "fresh"
       ],
-      "brand": "Shopery Organics",
+      "brand": "Zayt & Field Organics",
       "sku": "SHP-FV-0002",
       "weight": 1,
       "dimensions": {
@@ -122,10 +138,10 @@
         "barcode": "8601000000002",
         "qrCode": "https://dummyjson.com/qr-code?data=SHP-FV-0002"
       },
-      "thumbnail": "/images/mango-isolated.jpg",
+      "thumbnail": "/images/zayt-field/products/02.webp",
       "images": [
-        "/images/mango-isolated.jpg",
-        "/images/mango-halves-large.jpg"
+        "/images/zayt-field/products/02.webp",
+        "/images/zayt-field/products/02-2.webp"
       ]
     },
     {
@@ -143,7 +159,7 @@
         "citrus",
         "fresh"
       ],
-      "brand": "Shopery Organics",
+      "brand": "Zayt & Field Organics",
       "sku": "SHP-FV-0003",
       "weight": 2,
       "dimensions": {
@@ -171,10 +187,10 @@
         "barcode": "8601000000003",
         "qrCode": "https://dummyjson.com/qr-code?data=SHP-FV-0003"
       },
-      "thumbnail": "/images/oranges-pile-large.jpg",
+      "thumbnail": "/images/zayt-field/products/03.webp",
       "images": [
-        "/images/oranges-pile-large.jpg",
-        "/images/orange-group-isolated.jpg"
+        "/images/zayt-field/products/03.webp",
+        "/images/zayt-field/products/03-2.webp"
       ]
     },
     {
@@ -192,7 +208,7 @@
         "berries",
         "fresh"
       ],
-      "brand": "Shopery Organics",
+      "brand": "Zayt & Field Organics",
       "sku": "SHP-FV-0004",
       "weight": 1,
       "dimensions": {
@@ -220,9 +236,9 @@
         "barcode": "8601000000004",
         "qrCode": "https://dummyjson.com/qr-code?data=SHP-FV-0004"
       },
-      "thumbnail": "/images/strawberry-isolated.jpg",
+      "thumbnail": "/images/zayt-field/products/04.webp",
       "images": [
-        "/images/strawberry-isolated.jpg"
+        "/images/zayt-field/products/04.webp"
       ]
     },
     {
@@ -240,7 +256,7 @@
         "berries",
         "fresh"
       ],
-      "brand": "Shopery Organics",
+      "brand": "Zayt & Field Organics",
       "sku": "SHP-FV-0005",
       "weight": 1,
       "dimensions": {
@@ -268,9 +284,9 @@
         "barcode": "8601000000005",
         "qrCode": "https://dummyjson.com/qr-code?data=SHP-FV-0005"
       },
-      "thumbnail": "/images/blueberries-bowl.jpg",
+      "thumbnail": "/images/zayt-field/products/05.webp",
       "images": [
-        "/images/blueberries-bowl.jpg"
+        "/images/zayt-field/products/05.webp"
       ]
     },
     {
@@ -288,7 +304,7 @@
         "tropical",
         "fresh"
       ],
-      "brand": "Shopery Organics",
+      "brand": "Zayt & Field Organics",
       "sku": "SHP-FV-0006",
       "weight": 2,
       "dimensions": {
@@ -316,9 +332,9 @@
         "barcode": "8601000000006",
         "qrCode": "https://dummyjson.com/qr-code?data=SHP-FV-0006"
       },
-      "thumbnail": "/images/coconut-halves.jpg",
+      "thumbnail": "/images/zayt-field/products/06.webp",
       "images": [
-        "/images/coconut-halves.jpg"
+        "/images/zayt-field/products/06.webp"
       ]
     },
     {
@@ -336,7 +352,7 @@
         "citrus",
         "fresh"
       ],
-      "brand": "Shopery Organics",
+      "brand": "Zayt & Field Organics",
       "sku": "SHP-FV-0007",
       "weight": 1,
       "dimensions": {
@@ -364,9 +380,9 @@
         "barcode": "8601000000007",
         "qrCode": "https://dummyjson.com/qr-code?data=SHP-FV-0007"
       },
-      "thumbnail": "/images/green-lemons-on-tree.jpg",
+      "thumbnail": "/images/zayt-field/products/07.webp",
       "images": [
-        "/images/green-lemons-on-tree.jpg"
+        "/images/zayt-field/products/07.webp"
       ]
     },
     {
@@ -412,9 +428,9 @@
         "barcode": "8601000000008",
         "qrCode": "https://dummyjson.com/qr-code?data=SHP-FV-0008"
       },
-      "thumbnail": "/images/broccoli-isolated.jpg",
+      "thumbnail": "/images/zayt-field/products/08.webp",
       "images": [
-        "/images/broccoli-isolated.jpg"
+        "/images/zayt-field/products/08.webp"
       ]
     },
     {
@@ -460,9 +476,9 @@
         "barcode": "8601000000009",
         "qrCode": "https://dummyjson.com/qr-code?data=SHP-FV-0009"
       },
-      "thumbnail": "/images/carrots-closeup.jpg",
+      "thumbnail": "/images/zayt-field/products/09.webp",
       "images": [
-        "/images/carrots-closeup.jpg"
+        "/images/zayt-field/products/09.webp"
       ]
     },
     {
@@ -508,9 +524,9 @@
         "barcode": "8601000000010",
         "qrCode": "https://dummyjson.com/qr-code?data=SHP-FV-0010"
       },
-      "thumbnail": "/images/cauliflower-isolated-large.jpg",
+      "thumbnail": "/images/zayt-field/products/10.webp",
       "images": [
-        "/images/cauliflower-isolated-large.jpg"
+        "/images/zayt-field/products/10.webp"
       ]
     },
     {
@@ -556,9 +572,9 @@
         "barcode": "8601000000011",
         "qrCode": "https://dummyjson.com/qr-code?data=SHP-FV-0011"
       },
-      "thumbnail": "/images/corn-cobs-02.jpg",
+      "thumbnail": "/images/zayt-field/products/11.webp",
       "images": [
-        "/images/corn-cobs-02.jpg"
+        "/images/zayt-field/products/11.webp"
       ]
     },
     {
@@ -604,10 +620,10 @@
         "barcode": "8601000000012",
         "qrCode": "https://dummyjson.com/qr-code?data=SHP-FV-0012"
       },
-      "thumbnail": "/images/cucumbers-isolated-02.jpg",
+      "thumbnail": "/images/zayt-field/products/12.webp",
       "images": [
-        "/images/cucumbers-isolated-02.jpg",
-        "/images/cucumber-slices-dark.jpg"
+        "/images/zayt-field/products/12.webp",
+        "/images/zayt-field/products/12-2.webp"
       ]
     },
     {
@@ -653,9 +669,9 @@
         "barcode": "8601000000013",
         "qrCode": "https://dummyjson.com/qr-code?data=SHP-FV-0013"
       },
-      "thumbnail": "/images/eggplant-isolated.jpg",
+      "thumbnail": "/images/zayt-field/products/13.webp",
       "images": [
-        "/images/eggplant-isolated.jpg"
+        "/images/zayt-field/products/13.webp"
       ]
     },
     {
@@ -701,9 +717,9 @@
         "barcode": "8601000000014",
         "qrCode": "https://dummyjson.com/qr-code?data=SHP-FV-0014"
       },
-      "thumbnail": "/images/green-lettuce-head.jpg",
+      "thumbnail": "/images/zayt-field/products/14.webp",
       "images": [
-        "/images/green-lettuce-head.jpg"
+        "/images/zayt-field/products/14.webp"
       ]
     },
     {
@@ -749,10 +765,10 @@
         "barcode": "8601000000015",
         "qrCode": "https://dummyjson.com/qr-code?data=SHP-FV-0015"
       },
-      "thumbnail": "/images/napa-cabbage-head.jpg",
+      "thumbnail": "/images/zayt-field/products/15.webp",
       "images": [
-        "/images/napa-cabbage-head.jpg",
-        "/images/napa-cabbage-head-02.jpg"
+        "/images/zayt-field/products/15.webp",
+        "/images/zayt-field/products/15-2.webp"
       ]
     },
     {
@@ -798,9 +814,9 @@
         "barcode": "8601000000016",
         "qrCode": "https://dummyjson.com/qr-code?data=SHP-FV-0016"
       },
-      "thumbnail": "/images/okra-isolated-02.jpg",
+      "thumbnail": "/images/zayt-field/products/16.webp",
       "images": [
-        "/images/okra-isolated-02.jpg"
+        "/images/zayt-field/products/16.webp"
       ]
     },
     {
@@ -846,9 +862,9 @@
         "barcode": "8601000000017",
         "qrCode": "https://dummyjson.com/qr-code?data=SHP-FV-0017"
       },
-      "thumbnail": "/images/potatoes-isolated.jpg",
+      "thumbnail": "/images/zayt-field/products/17.webp",
       "images": [
-        "/images/potatoes-isolated.jpg"
+        "/images/zayt-field/products/17.webp"
       ]
     },
     {
@@ -894,10 +910,10 @@
         "barcode": "8601000000018",
         "qrCode": "https://dummyjson.com/qr-code?data=SHP-FV-0018"
       },
-      "thumbnail": "/images/tomatoes-sliced-whole-02.jpg",
+      "thumbnail": "/images/zayt-field/products/18.webp",
       "images": [
-        "/images/tomatoes-sliced-whole-02.jpg",
-        "/images/tomatoes-dark-background.jpg"
+        "/images/zayt-field/products/18.webp",
+        "/images/zayt-field/products/18-2.webp"
       ]
     },
     {
@@ -943,11 +959,11 @@
         "barcode": "8601000000019",
         "qrCode": "https://dummyjson.com/qr-code?data=SHP-FV-0019"
       },
-      "thumbnail": "/images/colorful-mini-peppers-yellow-large.jpg",
+      "thumbnail": "/images/zayt-field/products/19.webp",
       "images": [
-        "/images/colorful-mini-peppers-yellow-large.jpg",
-        "/images/red-bell-peppers-large.jpg",
-        "/images/green-bell-peppers-large.jpg"
+        "/images/zayt-field/products/19.webp",
+        "/images/zayt-field/products/19-2.webp",
+        "/images/zayt-field/products/19-3.webp"
       ]
     },
     {
@@ -993,10 +1009,10 @@
         "barcode": "8601000000020",
         "qrCode": "https://dummyjson.com/qr-code?data=SHP-FV-0020"
       },
-      "thumbnail": "/images/green-chili-wood.jpg",
+      "thumbnail": "/images/zayt-field/products/20.webp",
       "images": [
-        "/images/green-chili-wood.jpg",
-        "/images/green-chili-peppers.jpg"
+        "/images/zayt-field/products/20.webp",
+        "/images/zayt-field/products/20-2.webp"
       ]
     },
     {
@@ -1014,7 +1030,7 @@
         "leafy-greens",
         "healthy"
       ],
-      "brand": "Shopery Organics",
+      "brand": "Zayt & Field Organics",
       "sku": "SHP-OF-0021",
       "weight": 1,
       "dimensions": {
@@ -1042,10 +1058,10 @@
         "barcode": "8601000000021",
         "qrCode": "https://dummyjson.com/qr-code?data=SHP-OF-0021"
       },
-      "thumbnail": "/images/spinach-leaves-texture.jpg",
+      "thumbnail": "/images/zayt-field/products/21.webp",
       "images": [
-        "/images/spinach-leaves-texture.jpg",
-        "/images/leafy-greens-texture.jpg"
+        "/images/zayt-field/products/21.webp",
+        "/images/zayt-field/products/21-2.webp"
       ]
     },
     {
@@ -1063,7 +1079,7 @@
         "ready-to-eat",
         "healthy"
       ],
-      "brand": "Shopery Organics",
+      "brand": "Zayt & Field Organics",
       "sku": "SHP-OF-0022",
       "weight": 1,
       "dimensions": {
@@ -1091,10 +1107,10 @@
         "barcode": "8601000000022",
         "qrCode": "https://dummyjson.com/qr-code?data=SHP-OF-0022"
       },
-      "thumbnail": "/images/salad-bowl-overhead.jpg",
+      "thumbnail": "/images/zayt-field/products/22.webp",
       "images": [
-        "/images/salad-bowl-overhead.jpg",
-        "/images/salad-bowl-green-background.jpg"
+        "/images/zayt-field/products/22.webp",
+        "/images/zayt-field/products/22-2.webp"
       ]
     },
     {
@@ -1140,9 +1156,9 @@
         "barcode": "8601000000023",
         "qrCode": "https://dummyjson.com/qr-code?data=SHP-OF-0023"
       },
-      "thumbnail": "/images/honey-jam-jars.png",
+      "thumbnail": "/images/zayt-field/products/23.webp",
       "images": [
-        "/images/honey-jam-jars.png"
+        "/images/zayt-field/products/23.webp"
       ]
     },
     {
@@ -1188,10 +1204,10 @@
         "barcode": "8601000000024",
         "qrCode": "https://dummyjson.com/qr-code?data=SHP-OF-0024"
       },
-      "thumbnail": "/images/cooking-oil-bottle-yellow-tall.jpg",
+      "thumbnail": "/images/zayt-field/products/24.webp",
       "images": [
-        "/images/cooking-oil-bottle-yellow-tall.jpg",
-        "/images/cooking-oil-bottles.png"
+        "/images/zayt-field/products/24.webp",
+        "/images/zayt-field/products/24-2.webp"
       ]
     },
     {
@@ -1237,9 +1253,9 @@
         "barcode": "8601000000025",
         "qrCode": "https://dummyjson.com/qr-code?data=SHP-OF-0025"
       },
-      "thumbnail": "/images/rice-grocery-products.png",
+      "thumbnail": "/images/zayt-field/products/25.webp",
       "images": [
-        "/images/rice-grocery-products.png"
+        "/images/zayt-field/products/25.webp"
       ]
     },
     {
@@ -1257,7 +1273,7 @@
         "pantry",
         "assorted"
       ],
-      "brand": "Shopery Organics",
+      "brand": "Zayt & Field Organics",
       "sku": "SHP-OF-0026",
       "weight": 6,
       "dimensions": {
@@ -1285,11 +1301,11 @@
         "barcode": "8601000000026",
         "qrCode": "https://dummyjson.com/qr-code?data=SHP-OF-0026"
       },
-      "thumbnail": "/images/packaged-groceries-set.png",
+      "thumbnail": "/images/zayt-field/products/26.webp",
       "images": [
-        "/images/packaged-groceries-set.png",
-        "/images/packaged-groceries-assorted.png",
-        "/images/packaged-groceries-bags.png"
+        "/images/zayt-field/products/26.webp",
+        "/images/zayt-field/products/26-2.webp",
+        "/images/zayt-field/products/26-3.webp"
       ]
     },
     {
@@ -1335,9 +1351,9 @@
         "barcode": "8601000000027",
         "qrCode": "https://dummyjson.com/qr-code?data=SHP-BK-0027"
       },
-      "thumbnail": "/images/assorted-cookies-02.jpg",
+      "thumbnail": "/images/zayt-field/products/27.webp",
       "images": [
-        "/images/assorted-cookies-02.jpg"
+        "/images/zayt-field/products/27.webp"
       ]
     },
     {
@@ -1383,9 +1399,9 @@
         "barcode": "8601000000028",
         "qrCode": "https://dummyjson.com/qr-code?data=SHP-DP-0028"
       },
-      "thumbnail": "/images/milk-splash-bottle-wide.jpg",
+      "thumbnail": "/images/zayt-field/products/28.webp",
       "images": [
-        "/images/milk-splash-bottle-wide.jpg"
+        "/images/zayt-field/products/28.webp"
       ]
     },
     {
@@ -1431,9 +1447,9 @@
         "barcode": "8601000000029",
         "qrCode": "https://dummyjson.com/qr-code?data=SHP-BV-0029"
       },
-      "thumbnail": "/images/cola-glass-ice-splash.jpg",
+      "thumbnail": "/images/zayt-field/products/29.webp",
       "images": [
-        "/images/cola-glass-ice-splash.jpg"
+        "/images/zayt-field/products/29.webp"
       ]
     },
     {
@@ -1479,10 +1495,10 @@
         "barcode": "8601000000030",
         "qrCode": "https://dummyjson.com/qr-code?data=SHP-BV-0030"
       },
-      "thumbnail": "/images/orange-water-slices-blue.jpg",
+      "thumbnail": "/images/zayt-field/products/30.webp",
       "images": [
-        "/images/orange-water-slices-blue.jpg",
-        "/images/orange-ice-splash.jpg"
+        "/images/zayt-field/products/30.webp",
+        "/images/zayt-field/products/30-2.webp"
       ]
     },
     {
@@ -1528,9 +1544,9 @@
         "barcode": "8601000000031",
         "qrCode": "https://dummyjson.com/qr-code?data=SHP-BP-0031"
       },
-      "thumbnail": "/images/personal-care-products.png",
+      "thumbnail": "/images/zayt-field/products/31.webp",
       "images": [
-        "/images/personal-care-products.png"
+        "/images/zayt-field/products/31.webp"
       ]
     }
   ],
@@ -1602,9 +1618,303 @@
       "state": "California",
       "userId": "1",
       "id": "l6u_dWPl6a8"
+    },
+    {
+      "label": "worke",
+      "firstName": "yazan",
+      "lastName": "Aed",
+      "company": "asdfaa",
+      "street": "gaza",
+      "city": "gaza",
+      "zipCode": "",
+      "email": "yzna801@gmail.com",
+      "phone": "0567311241",
+      "country": "Palestine",
+      "state": "Nablus",
+      "userId": null,
+      "id": "APgEnkCqtbw"
+    },
+    {
+      "id": "LorlAmneaG4",
+      "label": "home",
+      "firstName": "yazan",
+      "lastName": "Aed",
+      "company": "asdfaa",
+      "street": "gaza",
+      "city": "gaza",
+      "zipCode": "",
+      "email": "yzna801@gmail.com",
+      "phone": "0567311241",
+      "country": "United States",
+      "state": "Illinois",
+      "userId": null
+    },
+    {
+      "id": "35ZaHlcVruM",
+      "label": "home",
+      "firstName": "yazan",
+      "lastName": "Aed",
+      "company": "asdfaa",
+      "street": "gaza",
+      "city": "gaza",
+      "zipCode": "",
+      "email": "yzna801@gmail.com",
+      "phone": "0567311241",
+      "country": "United States",
+      "state": "Illinois",
+      "userId": "iYzVQpD7G0w"
     }
   ],
-  "orders": [],
+  "orders": [
+    {
+      "userId": null,
+      "date": "2026-11-22T12:40:40.295Z",
+      "status": "Processing",
+      "paymentMethod": "Cash on Delivery",
+      "deliveryInstructions": "شسبيشسي",
+      "shippingAddress": {
+        "name": "yazan Aed",
+        "street": "gaza",
+        "city": "gaza",
+        "state": "California",
+        "country": "United States",
+        "zipCode": "",
+        "company": "asdfaa",
+        "email": "yzna801@gmail.com",
+        "phone": "0567311241"
+      },
+      "billingAddress": {
+        "name": "yazan Aed",
+        "street": "gaza",
+        "city": "gaza",
+        "state": "California",
+        "country": "United States",
+        "zipCode": "",
+        "company": "asdfaa",
+        "email": "yzna801@gmail.com",
+        "phone": "0567311241"
+      },
+      "shipping": 0,
+      "discount": 0,
+      "items": [
+        {
+          "productId": "2",
+          "name": "Fresh Ripe Mango",
+          "size": "",
+          "image": "/images/mango-isolated.jpg",
+          "price": 3.27,
+          "quantity": 1
+        },
+        {
+          "productId": "3",
+          "name": "Juicy Navel Oranges",
+          "size": "",
+          "image": "/images/oranges-pile-large.jpg",
+          "price": 5.56,
+          "quantity": 1
+        }
+      ],
+      "id": "H4zl3AO3kTE"
+    },
+    {
+      "userId": null,
+      "date": "2026-11-22T12:43:05.997Z",
+      "status": "Processing",
+      "paymentMethod": "Cash on Delivery",
+      "deliveryInstructions": "",
+      "shippingAddress": {
+        "name": "yazan Aed",
+        "street": "gaza",
+        "city": "gaza",
+        "state": "Illinois",
+        "country": "United States",
+        "zipCode": "",
+        "company": "asdfaa",
+        "email": "yzna801@gmail.com",
+        "phone": "0567311241"
+      },
+      "billingAddress": {
+        "name": "yazan Aed",
+        "street": "gaza",
+        "city": "gaza",
+        "state": "Illinois",
+        "country": "United States",
+        "zipCode": "",
+        "company": "asdfaa",
+        "email": "yzna801@gmail.com",
+        "phone": "0567311241"
+      },
+      "shipping": 0,
+      "discount": 0,
+      "items": [
+        {
+          "productId": "1",
+          "name": "Organic Green Apples",
+          "size": "",
+          "image": "/images/green-apples-with-leaf-large.jpg",
+          "price": 4.69,
+          "quantity": 1
+        },
+        {
+          "productId": "4",
+          "name": "Fresh Strawberries",
+          "size": "",
+          "image": "/images/strawberry-isolated.jpg",
+          "price": 6.49,
+          "quantity": 1
+        }
+      ],
+      "id": "0B5kPOMGHLU"
+    },
+    {
+      "userId": null,
+      "date": "2026-11-23T20:24:56.622Z",
+      "status": "Processing",
+      "paymentMethod": "Cash on Delivery",
+      "deliveryInstructions": "",
+      "shippingAddress": {
+        "name": "yazan Aed",
+        "street": "gaza",
+        "city": "gaza",
+        "state": "Illinois",
+        "country": "United States",
+        "zipCode": "",
+        "company": "asdfaa",
+        "email": "yzna801@gmail.com",
+        "phone": "0567311241"
+      },
+      "billingAddress": {
+        "name": "yazan Aed",
+        "street": "gaza",
+        "city": "gaza",
+        "state": "Illinois",
+        "country": "United States",
+        "zipCode": "",
+        "company": "asdfaa",
+        "email": "yzna801@gmail.com",
+        "phone": "0567311241"
+      },
+      "shipping": 0,
+      "discount": 0,
+      "items": [
+        {
+          "productId": "22",
+          "name": "Ready Fresh Salad Bowl",
+          "size": "",
+          "image": "/images/zayt-field/products/22.webp",
+          "price": 8.99,
+          "quantity": 3
+        },
+        {
+          "productId": "28",
+          "name": "Fresh Whole Milk Bottle",
+          "size": "",
+          "image": "/images/zayt-field/products/28.webp",
+          "price": 4.29,
+          "quantity": 2
+        },
+        {
+          "productId": "19",
+          "name": "Colorful Mini Peppers",
+          "size": "",
+          "image": "/images/zayt-field/products/19.webp",
+          "price": 5.39,
+          "quantity": 1
+        }
+      ],
+      "id": "xPqXSpRl1n4"
+    },
+    {
+      "userId": "iYzVQpD7G0w",
+      "date": "2026-11-28T20:16:59.851Z",
+      "status": "Processing",
+      "paymentMethod": "Cash on Delivery",
+      "deliveryInstructions": "",
+      "shippingAddress": {
+        "name": "yazan Aed",
+        "street": "gaza",
+        "city": "gaza",
+        "state": "Illinois",
+        "country": "United States",
+        "zipCode": "",
+        "company": "asdfaa",
+        "email": "yzna801@gmail.com",
+        "phone": "0567311241"
+      },
+      "billingAddress": {
+        "name": "yazan Aed",
+        "street": "gaza",
+        "city": "gaza",
+        "state": "Illinois",
+        "country": "United States",
+        "zipCode": "",
+        "company": "asdfaa",
+        "email": "yzna801@gmail.com",
+        "phone": "0567311241"
+      },
+      "shipping": 0,
+      "discount": 0,
+      "items": [
+        {
+          "productId": "14",
+          "name": "Green Lettuce Head",
+          "size": "",
+          "image": "/images/zayt-field/products/14.webp",
+          "price": 2.8,
+          "quantity": 1
+        },
+        {
+          "productId": "24",
+          "name": "Cold Pressed Cooking Oil",
+          "size": "",
+          "image": "/images/zayt-field/products/24.webp",
+          "price": 9.56,
+          "quantity": 1
+        },
+        {
+          "productId": "29",
+          "name": "Classic Cola Drink",
+          "size": "",
+          "image": "/images/zayt-field/products/29.webp",
+          "price": 2.49,
+          "quantity": 2
+        },
+        {
+          "productId": "30",
+          "name": "Orange Citrus Splash Drink",
+          "size": "",
+          "image": "/images/zayt-field/products/30.webp",
+          "price": 3.25,
+          "quantity": 1
+        },
+        {
+          "productId": "31",
+          "name": "Natural Personal Care Set",
+          "size": "",
+          "image": "/images/zayt-field/products/31.webp",
+          "price": 15.99,
+          "quantity": 1
+        },
+        {
+          "productId": "19",
+          "name": "Colorful Mini Peppers",
+          "size": "",
+          "image": "/images/zayt-field/products/19.webp",
+          "price": 5.39,
+          "quantity": 3
+        },
+        {
+          "productId": "22",
+          "name": "Ready Fresh Salad Bowl",
+          "size": "",
+          "image": "/images/zayt-field/products/22.webp",
+          "price": 8.99,
+          "quantity": 3
+        }
+      ],
+      "id": "AmzClJadqpM"
+    }
+  ],
   "paymentMethods": [],
   "$schema": "./node_modules/json-server/schema.json"
 }

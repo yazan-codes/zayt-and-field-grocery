@@ -1,6 +1,9 @@
+import { API_BASE_URL } from "../data/apiBaseUrl";
 import {  useState } from "react";
 import { AuthContext } from "./Context";
 import { useNavigate } from "react-router";
+import { toast } from "react-toastify";
+import { toastIcons } from "../data/toastIcons.js";
 
 function AuthProvider({ children }) {
 
@@ -18,13 +21,13 @@ function AuthProvider({ children }) {
 
 
 
-async function login({email, password}) {
+async function login({email, password}, returnToCheckout = false) {
   setErrorUser(false);
   setErrorServer(false);
   setLoadingUser(true);
     try {
       let response = await fetch(
-        `http://localhost:3000/users?email=${encodeURIComponent(email)}`,
+        `${API_BASE_URL}/users?email=${encodeURIComponent(email)}`,
       );
       if (!response.ok) {
         throw new Error("Failed to fetch user");
@@ -35,7 +38,10 @@ async function login({email, password}) {
        if(userData){
         setErrorUser(false);
          setUser(userData);
-         navigate("/");
+         toast.success("You have signed in.", { icon: toastIcons.signedIn });
+         navigate(returnToCheckout ? "/checkout" : "/", {
+           replace: returnToCheckout,
+         });
          console.log("Login successful");
        }else{
         setErrorUser(true)
@@ -51,8 +57,9 @@ async function login({email, password}) {
     }
     
 
-    function handleLogout() {
+    function handleLogout(message = "You have signed out.", icon = toastIcons.signedOut) {
       setUser(null);
+      toast.success(message, { icon });
       navigate("/");
     }
  

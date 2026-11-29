@@ -1,7 +1,7 @@
-import { shoperyIcons } from "../../data/data";
+import { zaytFieldIcons } from "../../data/zaytFieldIcons";
 import "./InstagramGallery.css";
 
-const InstagramIcon = shoperyIcons.instagram;
+const InstagramIcon = zaytFieldIcons.instagram;
 
 const instagramPosts = [
   {
@@ -24,8 +24,8 @@ const instagramPosts = [
   },
   {
     id: "bell-peppers",
-    image: "/images/bell-peppers-black-background-02.jpg",
-    alt: "Wet orange, green, and red bell peppers on a dark background",
+    image: "/images/zayt-field/blog/gallery/bell-peppers.webp",
+    alt: "Red, orange, and green bell peppers",
     href: null,
   },
   {

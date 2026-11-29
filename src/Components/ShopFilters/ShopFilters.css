@@ -108,26 +108,44 @@
 }
 
 .shop-filters__price-active {
-  left: 42px;
-  width: 200px;
+  left: var(--price-start);
+  width: calc(var(--price-end) - var(--price-start));
   background-color: var(--color-primary);
 }
 
-.shop-filters__price-thumb {
-  top: 0;
+.shop-filters__price-input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  margin: 0;
+  appearance: none;
+  background: transparent;
+  pointer-events: none;
+}
+
+.shop-filters__price-input:focus {
+  z-index: 1;
+}
+
+.shop-filters__price-input::-webkit-slider-thumb {
+  appearance: none;
   width: var(--font-size-lg);
   height: var(--font-size-lg);
   border: 1px solid var(--color-primary);
   border-radius: var(--radius-circle);
   background-color: var(--color-bg-page);
+  cursor: ew-resize;
+  pointer-events: auto;
 }
 
-.shop-filters__price-thumb--start {
-  left: 33px;
-}
-
-.shop-filters__price-thumb--end {
-  left: 231px;
+.shop-filters__price-input::-moz-range-thumb {
+  width: var(--font-size-lg);
+  height: var(--font-size-lg);
+  border: 1px solid var(--color-primary);
+  border-radius: var(--radius-circle);
+  background-color: var(--color-bg-page);
+  cursor: ew-resize;
+  pointer-events: auto;
 }
 
 .shop-filters__price-value {
@@ -193,8 +211,8 @@
 .shop-filters__tag:hover,
 .shop-filters__tag:focus-visible,
 .shop-filters__tag.is-active {
-  color: var(--color-text-inverse);
-  background-color: var(--color-primary);
+  color: var(--color-action-text);
+  background-color: var(--color-action);
 }
 
 .shop-filters__tag:focus-visible {

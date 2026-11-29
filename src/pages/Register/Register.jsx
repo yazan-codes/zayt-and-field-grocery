@@ -1,14 +1,19 @@
+import { API_BASE_URL } from "../../data/apiBaseUrl";
 import { Link, useNavigate } from "react-router";
 import Breadcrumb from "../../Components/Breadcrumb/Breadcrumb";
 import FormField from "../../Components/Forms/FormField";
-import { shoperyIcons } from "../../data/data";
+import { zaytFieldIcons } from "../../data/zaytFieldIcons";
 import "../../styles/content-pages.css";
 import "./Register.css";
 import { useRef, useState } from "react";
 import { v4 as uuidv4 } from "uuid";
+import { toast } from "react-toastify";
+import { toastIcons } from "../../data/toastIcons.js";
 
 function Register() {
-  const EyeIcon = shoperyIcons.quickView;
+  const EyeIcon = zaytFieldIcons.quickView;
+  const [showPassword, setShowPassword] = useState(false);
+  const [showConfirmation, setShowConfirmation] = useState(false);
 
   let [registerData,setRegisterData] = useState(() => ({
     id:uuidv4(),
@@ -32,7 +37,10 @@ function Register() {
 
   const submitting = useRef(false);
 
-  const nameMissing = isFieldsComplete && !registerData.name.trim();
+  const firstName = registerData.firstName.trim();
+  const lastName = registerData.lastName.trim();
+  const firstNameMissing = isFieldsComplete && !firstName;
+  const lastNameMissing = isFieldsComplete && !lastName;
   const emailMissing = isFieldsComplete && !registerData.email.trim();
   const passwordMissing = isFieldsComplete && !registerData.password;
   const confirmPasswordMissing = isFieldsComplete && !registerData.confirmPassword;
@@ -60,7 +68,7 @@ function Register() {
     setRegisterSuccess(false);
     try {
       // Mock API only: the real backend must enforce uniqueness when saving.
-      const usersResponse = await fetch("http://localhost:3000/users");
+      const usersResponse = await fetch(`${API_BASE_URL}/users`);
       if (!usersResponse.ok) throw new Error("Failed to check email");
       const users = await usersResponse.json();
       if (!Array.isArray(users)) throw new Error("Invalid users response");
@@ -73,7 +81,7 @@ function Register() {
         return;
       }
 
-      let response = await fetch("http://localhost:3000/users", {
+      let response = await fetch(`${API_BASE_URL}/users`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -106,6 +114,7 @@ function Register() {
       });
       setAcceptedTerms(false);
       setisFieldsComplete(false);
+      toast.success("Account created. You can sign in now.", { icon: toastIcons.accountCreated });
       navigate("/login")
     } catch {
       seterrorServerRegister(true);
@@ -122,16 +131,21 @@ function Register() {
     setisFieldsComplete(true);
     setRegisterSuccess(false);
     seterrorServerRegister(false);
-    if (!registerData.name.trim() || !registerData.email.trim() ||
+    if (!firstName || !lastName || !registerData.email.trim() ||
         !registerData.password || !registerData.confirmPassword ||
         !acceptedTerms || registerData.password !== registerData.confirmPassword) return;
 
-    register({ ...registerData,firstName : registerData.name.trim(),lastName: registerData.lastName.trim(), email: registerData.email.trim() });
+    register({
+      ...registerData,
+      firstName,
+      lastName,
+      email: registerData.email.trim(),
+    });
   }
 
     return (
       <div>
-        <main className="shopery-content-page register-page">
+        <main className="zayt-field-content-page register-page">
           <Breadcrumb
             items={[
               { label: "Account", to: "/login" },
@@ -154,21 +168,21 @@ function Register() {
               <div className="register-panel__fields d-flex flex-column">
                 <div className="register-panel__field register-panel__field--name position-relative">
                   <FormField
-                    id="register-name"
-                    label="Name"
+                    id="register-first-name"
+                    label="First Name"
                     hideLabel
                     type="text"
                     placeholder="First Name"
-                    autoComplete="firstName"
-                    value={registerData.name}
+                    autoComplete="given-name"
+                    value={registerData.firstName}
                     disabled={loadingRegister}
-                    data-invalid={nameMissing}
+                    data-invalid={firstNameMissing}
                     onChange={(e) => handleChange("firstName", e.target.value)}
                   />
 
-                  {nameMissing && (
+                  {firstNameMissing && (
                     <p
-                      id="register-name-error"
+                      id="register-first-name-error"
                       className="register-panel__error"
                     >
                       Please enter your First Name.
@@ -177,20 +191,20 @@ function Register() {
                 </div>
                 <div className="register-panel__field register-panel__field--name position-relative">
                   <FormField
-                    id="register-name"
-                    label="Name"
+                    id="register-last-name"
+                    label="Last Name"
                     hideLabel
                     type="text"
                     placeholder="Last Name"
-                    autoComplete="lastName"
+                    autoComplete="family-name"
                     value={registerData.lastName}
                     disabled={loadingRegister}
-                    data-invalid={nameMissing}
+                    data-invalid={lastNameMissing}
                     onChange={(e) => handleChange("lastName", e.target.value)}
                   />
-                  {nameMissing && (
+                  {lastNameMissing && (
                     <p
-                      id="register-name-error"
+                      id="register-last-name-error"
                       className="register-panel__error"
                     >
                       Please enter your Last Name.
@@ -226,7 +240,7 @@ function Register() {
                     id="register-password"
                     label="Password"
                     hideLabel
-                    type="password"
+                    type={showPassword ? "text" : "password"}
                     placeholder="Password"
                     autoComplete="new-password"
                     value={registerData.password}
@@ -237,6 +251,7 @@ function Register() {
                   <button
                     type="button"
                     className="register-panel__eye position-absolute d-inline-flex align-items-center justify-content-center p-0"
+                    onClick={() => setShowPassword((shown) => !shown)}
                   >
                     <EyeIcon />
                   </button>
@@ -254,7 +269,7 @@ function Register() {
                     id="register-confirm-password"
                     label="Confirm Password"
                     hideLabel
-                    type="password"
+                    type={showConfirmation ? "text" : "password"}
                     placeholder="Confirm Password"
                     autoComplete="new-password"
                     value={registerData.confirmPassword}
@@ -269,6 +284,7 @@ function Register() {
                   <button
                     type="button"
                     className="register-panel__eye position-absolute d-inline-flex align-items-center justify-content-center p-0"
+                    onClick={() => setShowConfirmation((shown) => !shown)}
                   >
                     <EyeIcon />
                   </button>
@@ -325,7 +341,7 @@ function Register() {
                 </p>
               )}
               <button
-                className="shopery-button register-panel__button w-100"
+                className="zayt-field-button register-panel__button w-100"
                 type="submit"
                 disabled={loadingRegister}
               >

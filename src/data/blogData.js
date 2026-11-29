@@ -90,29 +90,29 @@ const articleImages = [
     "Fresh Fruit",
   ],
   [
-    "lemon-frame-blue.png",
-    "Lemon arranged as a light bulb on blue",
+    "zayt-field/blog/lemon-still-life.webp",
+    "Fresh lemons on a ceramic plate in warm daylight",
     "Fresh Fruit",
   ],
   [
-    "root-vegetables-dark-still-life-03.jpg",
-    "Fresh vegetables against a dark background",
+    "zayt-field/blog/gallery/seasonal-vegetables.webp",
+    "A wooden crate of seasonal root vegetables",
     "Vegetables",
   ],
   ["market-produce-spread.jpg", "Fresh produce at a farmers market", "Cooking"],
   [
-    "bell-peppers-black-background-02.jpg",
-    "Colorful peppers splashing in water",
+    "zayt-field/blog/gallery/bell-peppers.webp",
+    "Red, orange, and green bell peppers",
     "Vegetables",
   ],
   [
-    "orange-blue-background-02.jpg",
-    "An orange against a blue background",
+    "zayt-field/blog/fresh-orange-juice.webp",
+    "A glass of orange juice beside a whole orange and an orange half",
     "Beverages",
   ],
   [
-    "oranges-on-branch-tall.jpg",
-    "Oranges hanging from a leafy branch",
+    "zayt-field/blog/gallery/oranges.webp",
+    "Whole and sliced oranges in a ceramic bowl",
     "Fresh Fruit",
   ],
   ["strawberry-isolated.jpg", "A ripe red strawberry", "Snacks"],
@@ -122,12 +122,12 @@ const articleImages = [
     "Beauty & Health",
   ],
   [
-    "orange-water-slices-blue-tall.jpg",
-    "Orange slices falling into water",
+    "zayt-field/blog/orange-sparkling-water.webp",
+    "Orange slices and ice in a glass of sparkling water",
     "Fresh Fruit",
   ],
   ["mango-halves-large.jpg", "Fresh mango halves", "Fresh Fruit"],
-  ["oranges-on-branch-tall.jpg", "Ripe oranges on a branch", "Fresh Fruit"],
+  ["oranges-pile-large.jpg", "A pile of fresh oranges with leaves and a sliced half", "Fresh Fruit"],
   ["blueberries-bowl.jpg", "A bowl of fresh blueberries", "Snacks"],
 ];
 const recentTitles = [
@@ -165,22 +165,18 @@ export const blogPosts = articleImages.map(
       index % 2 ? "Vitamins" : "Vegetarian",
       index === 7 ? "Kid foods" : "Dinner",
     ],
-    hasVideoPreview: index === 3,
   }),
 );
 export const recentPosts = blogPosts.slice(-3);
 export const blogGallery = [
-  {
-    src: "/images/root-vegetables-dark-still-life-03.jpg",
-    alt: "Fresh vegetables",
-  },
-  { src: "/images/broccoli-isolated.jpg", alt: "Broccoli" },
-  { src: "/images/salad-bowl-overhead.jpg", alt: "Vegetable salad" },
-  { src: "/images/bell-peppers-black-background-02.jpg", alt: "Bell peppers" },
-  { src: "/images/carrots-closeup.jpg", alt: "Fresh carrots" },
-  { src: "/images/green-chili-wood.jpg", alt: "Green chili" },
-  { src: "/images/oranges-on-branch-tall.jpg", alt: "Oranges" },
-  { src: "/images/cucumber-slices-dark.jpg", alt: "Cucumber slices" },
+  { src: "/images/zayt-field/blog/gallery/seasonal-vegetables.webp", alt: "A wooden crate of seasonal root vegetables" },
+  { src: "/images/zayt-field/blog/gallery/broccoli.webp", alt: "A broccoli crown on warm limestone" },
+  { src: "/images/zayt-field/blog/gallery/garden-salad.webp", alt: "A colorful garden salad with avocado and greens" },
+  { src: "/images/zayt-field/blog/gallery/bell-peppers.webp", alt: "Red, orange, and green bell peppers" },
+  { src: "/images/zayt-field/blog/gallery/carrots.webp", alt: "A bunch of fresh carrots with their tops" },
+  { src: "/images/zayt-field/blog/gallery/green-chilies.webp", alt: "Whole and sliced green chilies on wood" },
+  { src: "/images/zayt-field/blog/gallery/oranges.webp", alt: "Whole and sliced oranges in a ceramic bowl" },
+  { src: "/images/zayt-field/blog/gallery/cucumber.webp", alt: "Fresh cucumber slices on olive stone" },
 ];
 export const formatBlogDate = (
   date,

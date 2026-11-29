@@ -1,14 +1,15 @@
-import { Link } from "react-router";
+import { Link, useLocation } from "react-router";
 import Breadcrumb from "../../Components/Breadcrumb/Breadcrumb";
 import FormField from "../../Components/Forms/FormField";
-import { shoperyIcons } from "../../data/data";
+import { zaytFieldIcons } from "../../data/zaytFieldIcons";
 import "../../styles/content-pages.css";
 import "./Login.css";
 import { useContext, useState } from "react";
 import { AuthContext } from "../../context/Context";
 
 function Login() {
-  const EyeIcon = shoperyIcons.quickView;
+  const EyeIcon = zaytFieldIcons.quickView;
+  const { state } = useLocation();
 
   let {
     login,
@@ -17,12 +18,14 @@ function Login() {
     errorUser,
     setErrorUser,
     loadingUser,
+    errorServer,
   } = useContext(AuthContext);
 
 
 
 
   let [dataUser, setDataUser] = useState({ email: "", password: "" });
+  const [showPassword, setShowPassword] = useState(false);
 
 
 
@@ -38,7 +41,7 @@ function Login() {
       console.log("please fill all fields");
       setFieldErrors(true)
       } else {
-        login(dataUser);
+        login(dataUser, state?.returnToCheckout === true);
       }
  }
 
@@ -46,7 +49,7 @@ function Login() {
 
   return (
     <div>
-      <main className="shopery-content-page login-page">
+      <main className="zayt-field-content-page login-page">
         <Breadcrumb
           items={[{ label: "Account", to: "/login" }, { label: "Login" }]}
         />
@@ -93,7 +96,7 @@ function Login() {
                   id="login-password"
                   label="Password"
                   hideLabel
-                  type="password"
+                  type={showPassword ? "text" : "password"}
                   placeholder="Password"
                   autoComplete="current-password"
                   
@@ -103,6 +106,8 @@ function Login() {
                 <button
                   type="button"
                   className="login-panel__eye position-absolute d-inline-flex align-items-center justify-content-center p-0"
+                  title={showPassword ? "Hide password" : "Show password"}
+                  onClick={() => setShowPassword((shown) => !shown)}
                 >
                   <EyeIcon />
                 </button>
@@ -134,11 +139,14 @@ function Login() {
             </div>
             {/* User Error Message */}
             {errorUser && (
-              <p>Incorrect email or password. Please try again.</p>
+              <p className="login-panel__status">Incorrect email or password. Please try again.</p>
+            )}
+            {errorServer && (
+              <p className="login-panel__status">Could not sign in. Please try again.</p>
             )}
             {/* Submit Button */}
             <button
-              className="shopery-button login-panel__button w-100"
+              className="zayt-field-button login-panel__button w-100"
               type="submit"
               disabled={loadingUser}
             >

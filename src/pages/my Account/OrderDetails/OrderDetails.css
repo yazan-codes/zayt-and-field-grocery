@@ -90,9 +90,47 @@
 
 .order-details__stage--complete .order-details__step,
 .order-details__stage--complete + .order-details__stage--complete::before {
-  color: var(--color-text-inverse);
-  background-color: var(--color-primary);
+  color: var(--color-action-text);
+  background-color: var(--color-action);
   border-color: var(--color-primary);
+}
+
+@media (max-width: 767.98px) {
+  .order-details__items-heading {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .order-details__items,
+  .order-details__items tbody {
+    display: block;
+  }
+
+  .order-details__items tbody tr {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-2);
+    padding: var(--space-3) var(--space-4);
+    border-top: 1px solid var(--color-border-light);
+  }
+
+  .order-details__items tbody td {
+    display: block;
+    padding: 0;
+    border: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .order-details__item-product { grid-column: 1 / -1; }
+  .order-details__item-label {
+    color: var(--color-text-muted);
+    font-size: var(--font-size-xs);
+  }
 }
 
 .order-details__cancelled {
