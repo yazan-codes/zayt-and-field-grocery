@@ -56,8 +56,8 @@
 
 .client-testimonials__arrow:hover,
 .client-testimonials__arrow:focus-visible {
-  background-color: var(--color-primary);
-  color: var(--color-text-inverse);
+  background-color: var(--color-action);
+  color: var(--color-action-text);
   box-shadow: var(--shadow-sm);
   outline: none;
 }
@@ -217,10 +217,17 @@
 @media (max-width: 479.98px) {
   .client-testimonials__header {
     align-items: flex-end !important;
+    flex-wrap: wrap;
     gap: var(--space-4);
   }
 
-  .client-testimonials__title {
+  .client-testimonials__header > .section-title {
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .client-testimonials__title,
+  .client-testimonials__header .section-title h2 {
     font-size: var(--font-size-h6);
   }
 

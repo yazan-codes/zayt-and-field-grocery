@@ -1,13 +1,16 @@
+import { API_BASE_URL } from "../../../data/apiBaseUrl";
 import { useContext, useState } from "react";
 import FormField from "../../../Components/Forms/FormField";
-import { shoperyIcons } from "../../../data/data";
+import { zaytFieldIcons } from "../../../data/zaytFieldIcons";
 import "../../../styles/content-pages.css";
 import "./Setting.css";
 import { AuthContext } from "../../../context/Context";
+import { toast } from "react-toastify";
+import { toastIcons } from "../../../data/toastIcons.js";
 
 function Setting() {
-  const EyeIcon = shoperyIcons.quickView;
-  const DeleteIcon = shoperyIcons.delete;
+  const EyeIcon = zaytFieldIcons.quickView;
+  const DeleteIcon = zaytFieldIcons.delete;
 
   const { user, setUser, handleLogout } = useContext(AuthContext);
 
@@ -32,7 +35,7 @@ function Setting() {
     setLodingSaveChange(true);
     setErrorServerSaveChange("");
     try {
-      let response = await fetch(`http://localhost:3000/users/${user.id}`, {
+      let response = await fetch(`${API_BASE_URL}/users/${user.id}`, {
         method: "PATCH",
         headers: {
           "Content-Type": "application/json",
@@ -46,7 +49,7 @@ function Setting() {
 
       const updatedUser = await response.json();
       setUser(updatedUser);
-      console.log(updatedUser);
+      toast.success("Account settings saved.", { icon: toastIcons.profileSaved });
     } catch (errorServerSaveChange) {
       setErrorServerSaveChange(errorServerSaveChange.message);
     } finally {
@@ -123,7 +126,7 @@ function Setting() {
     } else {
       setLodingChangePassword(true);
       try {
-        const response = await fetch(`http://localhost:3000/users/${user.id}`, {
+        const response = await fetch(`${API_BASE_URL}/users/${user.id}`, {
           method: "PATCH",
           headers: {
             "Content-Type": "application/json",
@@ -136,8 +139,8 @@ function Setting() {
           throw new Error("Unable to change your password. Please try again.");
         }
         const updatedPasswordUser = await response.json();
-        console.log(updatedPasswordUser);
         setUser(updatedPasswordUser);
+        toast.success("Password changed.", { icon: toastIcons.passwordChanged });
       } catch (error) {
         setErrorServerChangePassword(
           error instanceof TypeError
@@ -161,13 +164,13 @@ function Setting() {
     setErrorServerDeleteAccount("");
     setLodingDeleteAccount(true);
     try {
-      const response = await fetch(`http://localhost:3000/users/${user.id}`, {
+      const response = await fetch(`${API_BASE_URL}/users/${user.id}`, {
         method: "DELETE",
       });
       if (!response.ok) {
         throw new Error("Unable to delete your account. Please try again.");
       }
-      handleLogout();
+      handleLogout("Your account has been deleted.", toastIcons.accountDeleted);
     } catch (error) {
       setErrorServerDeleteAccount(
         error instanceof TypeError
@@ -180,12 +183,11 @@ function Setting() {
   }
 
   return (
-    <div className="account-settings shopery-content-page d-flex flex-column gap-4">
+    <div className="account-settings zayt-field-content-page d-flex flex-column gap-4">
       {/*  بيانات المستخدم */}
       
       <section
         className="account-settings__panel"
-        aria-labelledby="account-settings-title"
       >
         <header className="account-settings__header">
           Format
@@ -199,8 +201,6 @@ function Setting() {
             <div className="col-12 col-md-7">
               <div
                 className="d-flex flex-column gap-3"
-                role="group"
-                aria-label="Account details"
               >
                 <FormField
                   id="settings-first-name"
@@ -245,13 +245,13 @@ function Setting() {
               </div>
               <button
                 type="submit"
-                className="account-settings__button shopery-button mt-4"
+                className="account-settings__button zayt-field-button mt-4"
                 disabled={lodingSaveChange}
               >
                 {lodingSaveChange ? "Saving..." : "Save Changes"}
               </button>
               {errorServerSaveChange && (
-                <p className="text-danger" role="alert">
+                <p className="text-danger">
                   {errorServerSaveChange}
                 </p>
               )}
@@ -267,7 +267,7 @@ function Setting() {
                 />
                 <button
                   type="button"
-                  className="account-settings__button account-settings__image-button shopery-button shopery-button--outline"
+                  className="account-settings__button account-settings__image-button zayt-field-button zayt-field-button--outline"
                 >
                   Choose Image
                 </button>
@@ -279,7 +279,6 @@ function Setting() {
       {/* تغيير كلمة المرور */}
       <section
         className="account-settings__panel"
-        aria-labelledby="change-password-title"
       >
         <header className="account-settings__header">
           <h2 id="change-password-title">Change Password</h2>
@@ -287,7 +286,6 @@ function Setting() {
         <div className="account-settings__body">
           <form
             className="row g-3"
-            role="group"
             id="change-password-group"
             noValidate
             onSubmit={(e) => {
@@ -316,9 +314,8 @@ function Setting() {
                 <button
                   type="button"
                   className="account-settings__eye d-inline-flex align-items-center justify-content-center"
-                  aria-label="Show current password"
                 >
-                  <EyeIcon aria-hidden="true" />
+                  <EyeIcon />
                 </button>
               </div>
               {currentPasswordError && (
@@ -347,9 +344,8 @@ function Setting() {
                 <button
                   type="button"
                   className="account-settings__eye d-inline-flex align-items-center justify-content-center"
-                  aria-label="Show new password"
                 >
-                  <EyeIcon aria-hidden="true" />
+                  <EyeIcon />
                 </button>
               </div>
               {newPasswordError && (
@@ -383,9 +379,8 @@ function Setting() {
                 <button
                   type="button"
                   className="account-settings__eye d-inline-flex align-items-center justify-content-center"
-                  aria-label="Show confirm password"
                 >
-                  <EyeIcon aria-hidden="true" />
+                  <EyeIcon />
                 </button>
               </div>
               {confirmPasswordError && (
@@ -398,7 +393,7 @@ function Setting() {
           <button
             type="submit"
             form="change-password-group"
-            className="account-settings__button shopery-button mt-4"
+            className="account-settings__button zayt-field-button mt-4"
             disabled={lodingChangePassword}
           >
             {lodingChangePassword ? "Changing password..." : "Change Password"}
@@ -413,7 +408,6 @@ function Setting() {
       {/* حذف الحساب */}
       <section
         className="account-settings__delete"
-        aria-labelledby="delete-account-title"
       >
         <h2 id="delete-account-title">Delete Account</h2>
         <p className="mt-3">Would you like to delete your account?</p>

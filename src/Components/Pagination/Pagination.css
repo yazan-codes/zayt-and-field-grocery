@@ -1,6 +1,6 @@
 .content-pagination { display: flex; justify-content: center; gap: var(--space-2); margin-top: var(--space-10); }
 .content-pagination button { display: inline-flex; align-items: center; justify-content: center; width: var(--font-size-h4); height: var(--font-size-h4); border-radius: var(--radius-circle); background: var(--color-bg-page); color: var(--color-text-default); }
 .content-pagination button:first-child, .content-pagination button:last-child { border: 1px solid var(--color-border-light); }
-.content-pagination button[data-current], .content-pagination button:hover:not(:disabled) { background: var(--color-primary); color: var(--color-text-inverse); }
+.content-pagination button[data-current], .content-pagination button:hover:not(:disabled) { background: var(--color-action); color: var(--color-action-text); }
 .content-pagination button:disabled { background: var(--color-bg-muted); color: var(--color-text-disabled); cursor: default; }
 .content-pagination button:focus-visible { outline: 2px solid var(--color-primary); outline-offset: var(--space-1); }

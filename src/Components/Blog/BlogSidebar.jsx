@@ -7,10 +7,10 @@ import {
   formatBlogDate,
   recentPosts,
 } from "../../data/blogData";
-import { shoperyIcons } from "../../data/data";
+import { zaytFieldIcons } from "../../data/zaytFieldIcons";
 
-const SearchIcon = shoperyIcons.search;
-const CalendarIcon = shoperyIcons.calendar;
+const SearchIcon = zaytFieldIcons.search;
+const CalendarIcon = zaytFieldIcons.calendar;
 
 export default function BlogSidebar() {
   const [params] = useSearchParams();

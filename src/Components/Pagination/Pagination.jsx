@@ -1,8 +1,8 @@
-import { shoperyIcons } from "../../data/data";
+import { zaytFieldIcons } from "../../data/zaytFieldIcons";
 import "./Pagination.css";
 
-const PreviousIcon = shoperyIcons.previous;
-const NextIcon = shoperyIcons.next;
+const PreviousIcon = zaytFieldIcons.previous;
+const NextIcon = zaytFieldIcons.next;
 
 export default function Pagination({ page, pageCount, onChange }) {
   if (pageCount < 2) return null;

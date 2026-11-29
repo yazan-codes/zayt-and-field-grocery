@@ -23,10 +23,11 @@
   font-weight: var(--font-weight-medium);
 }
 .account-address__button:hover { background-color: var(--color-primary-light); }
-.account-address__button--primary { color: var(--color-text-inverse); background-color: var(--color-primary); }
-.account-address__button--primary:hover { background-color: var(--color-primary-hover); }
-.account-address__text-button { padding: 0; color: var(--color-text-default); }
+.account-address__button--primary { color: var(--color-action-text); background-color: var(--color-action); }
+.account-address__button--primary:hover { color: var(--color-text-inverse); background-color: var(--color-action-hover); }
+.account-address__text-button { min-height: var(--touch-target); padding-inline: var(--space-2); color: var(--color-text-default); }
 .account-address__text-button:hover { color: var(--color-primary-hover); text-decoration: underline; }
+.account-address__text-button.account-address__error:hover { color: var(--color-danger); }
 .account-address__button:disabled,
 .account-address__text-button:disabled { opacity: .6; cursor: wait; }
 .account-address__default { padding: var(--space-1) var(--space-2); color: var(--color-primary-hover); background-color: var(--color-primary-light); border-radius: var(--radius-sm); }

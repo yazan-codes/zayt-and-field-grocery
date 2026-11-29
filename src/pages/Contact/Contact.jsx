@@ -2,24 +2,24 @@ import { useState } from "react";
 import Breadcrumb from "../../Components/Breadcrumb/Breadcrumb";
 import FormField from "../../Components/Forms/FormField";
 import { contactDetails, contactMap } from "../../data/contactData";
-import { shoperyIcons } from "../../data/data";
+import { zaytFieldIcons } from "../../data/zaytFieldIcons";
 import "../../styles/content-pages.css";
 import "./Contact.css";
 
 export default function Contact() {
   const [status, setStatus] = useState("");
   return (
-    <main className="shopery-content-page contact-page">
+    <main className="zayt-field-content-page contact-page">
       <Breadcrumb items={[{ label: "Contact" }]} />
       <div className="container contact-page__content">
         <div className="row g-4 align-items-stretch">
-          <div className="col-12 col-lg-3">
+          <div className="col-12 col-lg-3 order-2 order-lg-1">
             <aside
               className="contact-info h-100"
             >
               <address className="m-0">
                 {contactDetails.map((detail) => {
-                  const Icon = shoperyIcons[detail.icon];
+                  const Icon = zaytFieldIcons[detail.icon];
                   return (
                     <section
                       className="contact-info__item"
@@ -37,7 +37,7 @@ export default function Contact() {
               </address>
             </aside>
           </div>
-          <div className="col-12 col-lg-9">
+          <div className="col-12 col-lg-9 order-1 order-lg-2">
             <section
               className="contact-form h-100"
             >
@@ -93,11 +93,11 @@ export default function Contact() {
                     required
                   />
                 </div>
-                <button className="shopery-button" type="submit">
+                <button className="zayt-field-button" type="submit">
                   Send Message
                 </button>
                 {status && (
-                  <p className="shopery-form-status">
+                  <p className="zayt-field-form-status">
                     {status}
                   </p>
                 )}

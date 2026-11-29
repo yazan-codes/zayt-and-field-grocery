@@ -1,6 +1,6 @@
-# Shopery Project Rules
+# Zayt & Field Project Rules
 
-This file contains the permanent rules for working on the Shopery project.
+This file contains the permanent rules for working on the Zayt & Field project.
 These rules must be read and followed before every task.
 
 ## 1. Protect Existing Code
@@ -44,7 +44,7 @@ Read and respect these files:
 - `src/styles/variables.css`
 - `src/styles/base.css`
 - `src/index.css`
-- `src/data/data.js`
+- `src/data/zaytFieldIcons.js`
 - `data/db.json`
 - all files inside `src/pages`
 - all assets inside `public/images`
@@ -67,7 +67,7 @@ The extracted Figma project reference is also available at:
 
 `C:\Users\FOR LAPTOP\Documents\Codex\2026-07-19\new-chat\outputs\shopery-extracted-unzipped\`
 
-Use this directory when inspecting the extracted Figma document, pages, assets, or text nodes in future Shopery tasks.
+Use this directory when inspecting the extracted Figma document, pages, assets, or text nodes in future Zayt & Field tasks.
 
 Before implementing a UI task:
 

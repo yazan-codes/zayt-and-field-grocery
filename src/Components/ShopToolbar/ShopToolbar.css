@@ -8,8 +8,8 @@
   gap: var(--space-3);
   padding: 0 var(--space-8);
   border-radius: var(--radius-pill);
-  color: var(--color-text-inverse);
-  background-color: var(--color-primary);
+  color: var(--color-action-text);
+  background-color: var(--color-action);
   font-size: var(--font-size-sm);
   font-weight: var(--font-weight-semibold);
   line-height: var(--line-height-tight);

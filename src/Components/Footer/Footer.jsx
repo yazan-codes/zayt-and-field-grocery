@@ -1,24 +1,26 @@
+import { useContext } from "react";
 import { Link, useLocation } from "react-router";
-import { shoperyIcons } from "../../data/data";
+import { zaytFieldIcons } from "../../data/zaytFieldIcons";
 import { primaryEmail, primaryPhone } from "../../data/contactData";
+import { AuthContext } from "../../context/Context";
 import "./Footer.css";
 import Newsletter from "./Newslette"
 const footerLinkGroups = [
   {
     title: "My Account",
     links: [
-      { label: "My Account" },
-      { label: "Order History" },
-      { label: "Shopping Cart" },
+      { label: "My Account", accountPath: "" },
+      { label: "Order History", accountPath: "/orders" },
+      { label: "Shopping Cart", to: "/shopping-cart" },
       { label: "Wishlist", to: "/my-wishlist" },
-      { label: "Settings" },
+      { label: "Settings", accountPath: "/setting" },
     ],
   },
   {
     title: "Helps",
     links: [
       { label: "Contact", to: "/contact-us" },
-      { label: "Faqs" },
+      { label: "FAQs", to: "/faqs" },
       { label: "Terms & Condition" },
       { label: "Privacy Policy" },
     ],
@@ -28,9 +30,9 @@ const footerLinkGroups = [
     links: [
       { label: "About", to: "/about-us" },
       { label: "Shop", to: "/shop" },
-      { label: "Product", to: "/ProductDetails" },
-      { label: "Products Details", to: "/ProductDetails" },
-      { label: "Track Order" },
+      { label: "Hot Deals", to: "/#product-section-hot-deals" },
+      { label: "Top Rated", to: "/#product-section-top-rated" },
+      { label: "Track Order", accountPath: "/orders" },
     ],
   },
 ];
@@ -49,10 +51,10 @@ const appBadges = [
 ];
 
 const socialItems = [
-  { name: "Facebook", icon: shoperyIcons.facebook, isFeatured: true },
-  { name: "Twitter", icon: shoperyIcons.twitter },
-  { name: "Pinterest", icon: shoperyIcons.pinterest },
-  { name: "Instagram", icon: shoperyIcons.instagram },
+  { name: "Facebook", icon: zaytFieldIcons.facebook },
+  { name: "Twitter", icon: zaytFieldIcons.twitter },
+  { name: "Pinterest", icon: zaytFieldIcons.pinterest },
+  { name: "Instagram", icon: zaytFieldIcons.instagram },
 ];
 
 const paymentMethods = [
@@ -106,12 +108,12 @@ const paymentMethods = [
 
 function Footer() {
 
-const SecureCheckoutIcon = shoperyIcons.secureCheckout;
+const SecureCheckoutIcon = zaytFieldIcons.secureCheckout;
 
 
-  const { pathname } = useLocation();
-  const isCurrentRoute = (to) =>
-    pathname.toLowerCase() === to;
+  const { pathname, hash } = useLocation();
+  const { user } = useContext(AuthContext);
+  const accountPath = user?.id == null ? null : `/account/${encodeURIComponent(user.id)}`;
 
   
 
@@ -127,7 +129,7 @@ const SecureCheckoutIcon = shoperyIcons.secureCheckout;
               className="footer__about col-12 col-lg-4 col-xl-3"
             >
               <h2 id="footer-about-title" className="footer__heading">
-                About Shopery
+                About Zayt &amp; Field
               </h2>
               <p className="footer__about-description">
                 Morbi cursus porttitor enim lobortis molestie. Duis gravida
@@ -154,18 +156,20 @@ const SecureCheckoutIcon = shoperyIcons.secureCheckout;
                     {group.title}
                   </h2>
                   <ul className="footer__link-list d-grid">
-                    {group.links.map((link) => (
-                      <li key={link.label}>
-                        <Link
-                          className={`footer__link${
-                            isCurrentRoute(link.to) ? " is-active" : ""
-                          }`}
-                          to={link.to}
-                        >
-                          {link.label}
-                        </Link>
-                      </li>
-                    ))}
+                    {group.links.map((link) => {
+                      const to = link.accountPath !== undefined
+                        ? accountPath ? `${accountPath}${link.accountPath}` : "/login"
+                        : link.to;
+                      return (
+                        <li key={link.label}>
+                          {to ? (
+                            <Link className={`footer__link${`${pathname}${hash}` === to ? " is-active" : ""}`} to={to}>
+                              {link.label}
+                            </Link>
+                          ) : <span className="footer__link">{link.label}</span>}
+                        </li>
+                      );
+                    })}
                   </ul>
                 </nav>
               );
@@ -211,9 +215,7 @@ const SecureCheckoutIcon = shoperyIcons.secureCheckout;
                   return (
                     <li key={social.name}>
                       <span
-                        className={`footer__social-item d-inline-flex align-items-center justify-content-center${
-                          social.isFeatured ? " is-featured" : ""
-                        }`}
+                        className="footer__social-item d-inline-flex align-items-center justify-content-center"
                       >
                         <SocialIcon />
                       </span>
@@ -225,7 +227,7 @@ const SecureCheckoutIcon = shoperyIcons.secureCheckout;
 
             <div className="col-12 col-lg-5 order-3 order-lg-0">
               <p className="footer__copyright">
-                Ecobazar eCommerce &copy; 2021. All Rights Reserved
+                Zayt &amp; Field · React implementation &copy; 2026 yazan_codes
               </p>
             </div>
 

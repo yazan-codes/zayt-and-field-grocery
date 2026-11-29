@@ -1,13 +1,10 @@
 import "./Footer.css";
-import { shoperyIcons } from "../../data/data";
 import { Link } from "react-router";
 
 function Newslette() {
   const handleNewsletterSubmit = (event) => {
     event.preventDefault();
   };
-
-const LeafIcon = shoperyIcons.leaf;
 
   return (
     <section
@@ -28,8 +25,8 @@ const LeafIcon = shoperyIcons.leaf;
                 height="36"
               />
               <span>Ecobazar</span> */}
-              <LeafIcon className="footer__brand-mark" />
-              <span className="">Shopery</span>
+              <img className="footer__brand-mark" src="/images/zayt-field/mark.png" alt="" />
+              <span>Zayt &amp; Field</span>
             </Link>
           </div>
 

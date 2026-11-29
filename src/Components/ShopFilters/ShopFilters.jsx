@@ -1,22 +1,25 @@
 import { Link, useSearchParams } from "react-router";
-import { shoperyIcons } from "../../data/data";
+import { zaytFieldIcons } from "../../data/zaytFieldIcons";
 import FilterSection from "./FilterSection";
 import "./ShopFilters.css";
 import { useContext, useState } from "react";
 import {Category_Product_Context} from "../../context/Context"
 import ProductSection from "../ProductSection/ProductSection";
-const RatingIcon = shoperyIcons.ratingStar;
-const ArrowIcon = shoperyIcons.next;
+const RatingIcon = zaytFieldIcons.ratingStar;
+const ArrowIcon = zaytFieldIcons.next;
 
 function ShopFilters({
   promotion,
   reviewRating,
+  minimumPrice,
+  maximumPrice,
+  priceLimit,
 
 }) {
 
-  let [params] = useSearchParams();
+  let [params, setParams] = useSearchParams();
 
-  function handelFilterLink(key,value) {
+  function handleFilterChange(key, value) {
 
     let newParams = new URLSearchParams(params);
     if(key === "category"){
@@ -29,7 +32,14 @@ function ShopFilters({
       }
     }
     
-    return `/shop?${newParams.toString()}`;
+    setParams(newParams);
+  }
+
+  function handlePriceChange(key, value) {
+    const next = new URLSearchParams(params);
+    if (value === (key === "minPrice" ? 0 : priceLimit)) next.delete(key);
+    else next.set(key, String(value));
+    setParams(next, { replace: true });
   }
 
 
@@ -72,9 +82,8 @@ function ShopFilters({
         >
           {categorys.map((category) => (
             <div key={category.id}>
-              <Link to={handelFilterLink("category", category.name)}>
                 <label
-                  for={`shop-category-${category.id}`}
+                  htmlFor={`shop-category-${category.id}`}
                   className="shop-filters__category-option d-flex align-items-center"
                 >
                   <input
@@ -82,6 +91,7 @@ function ShopFilters({
                     type="radio"
                     name="shop-category"
                     checked={params.get("category") === category.name}
+                    onChange={() => handleFilterChange("category", category.name)}
                   />
                   <span>
                     {category.name}
@@ -96,7 +106,6 @@ function ShopFilters({
                     </span>
                   </span>
                 </label>
-              </Link>
             </div>
           ))}
         </section>
@@ -114,15 +123,18 @@ function ShopFilters({
         >
           <div
             className="shop-filters__price-slider position-relative"
+            style={{ "--price-start": `${minimumPrice / priceLimit * 100}%`, "--price-end": `${maximumPrice / priceLimit * 100}%` }}
           >
             <span className="shop-filters__price-track position-absolute" />
             <span className="shop-filters__price-active position-absolute" />
-            <span className="shop-filters__price-thumb shop-filters__price-thumb--start position-absolute" />
-            <span className="shop-filters__price-thumb shop-filters__price-thumb--end position-absolute" />
+            <input className="shop-filters__price-input" type="range" min="0" max={priceLimit} step="0.01" value={minimumPrice}
+              onChange={(event) => handlePriceChange("minPrice", Math.min(Number(event.target.value), maximumPrice))} />
+            <input className="shop-filters__price-input" type="range" min="0" max={priceLimit} step="0.01" value={maximumPrice}
+              onChange={(event) => handlePriceChange("maxPrice", Math.max(Number(event.target.value), minimumPrice))} />
           </div>
           <p className="shop-filters__price-value">
             Price:
-            <strong>50 — 1500</strong>
+            <strong> ${minimumPrice.toFixed(2)} – ${maximumPrice.toFixed(2)}</strong>
           </p>
         </section>
       </FilterSection>
@@ -139,16 +151,13 @@ function ShopFilters({
         >
           {reviewRating.map((rating) => (
             <div key={rating.value}>
-              <Link to={handelFilterLink("rating", rating.value)}>
                 <label className="shop-filters__rating-option d-flex align-items-center">
                   <input
                     type="checkbox"
                     checked={params
                       .getAll("rating")
                       .includes(rating.value.toString())}
-                    // onChange={(e) => {
-                    //   handelRating(rating.value, e);
-                    // }}
+                    onChange={() => handleFilterChange("rating", rating.value)}
                   />
                   <span
                     className="shop-filters__stars d-flex align-items-center"
@@ -166,7 +175,6 @@ function ShopFilters({
                     {rating.label}
                   </span>
                 </label>
-              </Link>
             </div>
           ))}
         </section>

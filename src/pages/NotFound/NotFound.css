@@ -1,0 +1,35 @@
+.not-found-page__section {
+  padding-block: var(--space-20);
+}
+
+.not-found-page__content {
+  max-width: var(--not-found-content-width);
+}
+
+.not-found-page__image {
+  margin-bottom: var(--space-8);
+}
+
+.not-found-page__title {
+  margin-bottom: var(--space-2);
+  font-size: clamp(var(--font-size-h5), 4vw, var(--font-size-h2));
+  line-height: var(--line-height-tight);
+}
+
+.not-found-page__description {
+  margin-bottom: var(--space-6);
+  color: var(--color-text-subtle);
+}
+
+.not-found-page__button {
+  min-height: var(--button-height-md);
+  padding: var(--space-3) var(--space-8);
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-tight);
+}
+
+@media (max-width: 991.98px) {
+  .not-found-page__section {
+    padding-block: var(--space-10);
+  }
+}

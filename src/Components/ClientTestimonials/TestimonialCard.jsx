@@ -1,8 +1,8 @@
-import { shoperyIcons } from "../../data/data";
+import { zaytFieldIcons } from "../../data/zaytFieldIcons";
 
 function TestimonialCard({ testimonial }) {
-  const QuoteIcon = shoperyIcons.quote;
-  const RatingIcon = shoperyIcons.ratingStar;
+  const QuoteIcon = zaytFieldIcons.quote;
+  const RatingIcon = zaytFieldIcons.ratingStar;
 
   return (
     <article className="client-testimonials__card">

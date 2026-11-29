@@ -8,16 +8,16 @@ import {
   aboutFeatures,
   deliveryBenefits,
 } from "../../data/aboutData";
-import { shoperyIcons } from "../../data/data";
+import { zaytFieldIcons } from "../../data/zaytFieldIcons";
 import "../../styles/content-pages.css";
 import "./About.css";
 
-const ArrowIcon = shoperyIcons.next;
-const CheckIcon = shoperyIcons.success;
+const ArrowIcon = zaytFieldIcons.next;
+const CheckIcon = zaytFieldIcons.success;
 
 export default function About() {
   return (
-    <main className="shopery-content-page about-page">
+    <main className="zayt-field-content-page about-page">
       <Breadcrumb items={[{ label: "About" }]} />
       <section className="about-intro container">
         <div className="row g-4 align-items-center">
@@ -55,7 +55,7 @@ export default function About() {
               <p>{aboutCopy.features}</p>
               <ul className="row row-cols-1 row-cols-sm-2 g-4 list-unstyled">
                 {aboutFeatures.map((feature) => {
-                  const Icon = shoperyIcons[feature.icon];
+                  const Icon = zaytFieldIcons[feature.icon];
                   return (
                     <li className="col" key={feature.title}>
                       <div className="about-feature d-flex align-items-center">
@@ -92,7 +92,7 @@ export default function About() {
                 </li>
               ))}
             </ul>
-            <Link className="shopery-button" to="/shop">
+            <Link className="zayt-field-button" to="/shop">
               Shop Now <ArrowIcon />
             </Link>
           </div>

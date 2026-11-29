@@ -1,55 +1,49 @@
 import { useParams } from "react-router";
-import { shoperyIcons } from "../../data/data";
+import { zaytFieldIcons } from "../../data/zaytFieldIcons";
 import "./ProductDetails.css";
-import { useContext, useEffect, useState } from "react";
+import { useContext, useState } from "react";
 import { Category_Product_Context } from "../../context/Context";
+import { getAvailableStock, getMinimumQuantity } from "../../data/cartQuantity";
 import SectionTitle from "../../Components/SectionTitle/SectionTitle";
 import ProductShowcase from "../../Components/ProductShowcase/ProductShowcase";
+import Breadcrumb from "../../Components/Breadcrumb/Breadcrumb";
 ;
 
 // const productDescription = [
 //   "These crisp organic green apples are selected for their bright color, firm texture, and naturally refreshing tart flavor. They are a versatile everyday fruit for lunch boxes, salads, baking, or fresh juices.",
-//   "Carefully handled and packed to preserve their quality, each apple brings a clean, juicy bite and the dependable freshness expected from Shopery Organics.",
+//   "Carefully handled and packed to preserve their quality, each apple brings a clean, juicy bite and the dependable freshness expected from Zayt & Field Organics.",
 // ];
 
 
-  const CartIcon = shoperyIcons.addToCart;
-  const WishlistIcon = shoperyIcons.addToWishlist;
-  const RatingIcon = shoperyIcons.ratingStar;
-  const MinusIcon = shoperyIcons.decrease;
-  const PlusIcon = shoperyIcons.increase;
-  // const ChevronIcon = shoperyIcons.dropdown;
-  const FacebookIcon = shoperyIcons.facebook;
-  const TwitterIcon = shoperyIcons.twitter;
-  const PinterestIcon = shoperyIcons.pinterest;
-  const InstagramIcon = shoperyIcons.instagram;
-  // const TagIcon = shoperyIcons.saleTag;
-  const LeafIcon = shoperyIcons.leaf;
-  // const PlayIcon = shoperyIcons.next;
-  // const CheckIcon = shoperyIcons.success;
+  const CartIcon = zaytFieldIcons.addToCart;
+  const WishlistIcon = zaytFieldIcons.addToWishlist;
+  const RatingIcon = zaytFieldIcons.ratingStar;
+  const MinusIcon = zaytFieldIcons.decrease;
+  const PlusIcon = zaytFieldIcons.increase;
+  // const ChevronIcon = zaytFieldIcons.dropdown;
+  const FacebookIcon = zaytFieldIcons.facebook;
+  const TwitterIcon = zaytFieldIcons.twitter;
+  const PinterestIcon = zaytFieldIcons.pinterest;
+  const InstagramIcon = zaytFieldIcons.instagram;
+  // const TagIcon = zaytFieldIcons.saleTag;
+  const LeafIcon = zaytFieldIcons.leaf;
+  // const PlayIcon = zaytFieldIcons.next;
+  // const CheckIcon = zaytFieldIcons.success;
 
 function ProductDetails() {
+  const { productId } = useParams();
+  return <ProductDetailsContent key={productId} productId={productId} />;
+}
+
+function ProductDetailsContent({ productId }) {
   
   let { products, loading, error } = useContext(Category_Product_Context);
   
-  let { productId } = useParams();
-  let [img, setImg] = useState(null);
-  let [imgIndex, setImgIndex] = useState(0);
-let { handleAddToCart, isProductInCart, favoriteProducts, toggleFavorite } = useContext(
+  const [selectedImage, setSelectedImage] = useState(null);
+  const [selectedQuantity, setSelectedQuantity] = useState(null);
+let { cartItems, handleAddToCart, isProductInCart, favoriteProducts, toggleFavorite } = useContext(
   Category_Product_Context,
 );
-
-let [cartCount, setCartCount] = useState(1);
-
-
-  useEffect(() => {
-    const selectedProduct = products.find(
-      (product) => product.id == productId,
-    );
-
-    setImg(selectedProduct?.thumbnail ?? null);
-    setImgIndex(0);
-  }, [products, productId]);
 
 
 if (loading) {
@@ -91,9 +85,11 @@ if (!productDetails) {
 
  
    
-  function handleThumbnailClick(image) {
-    setImg(image);
-  }
+  const inCartQuantity = cartItems.find((item) => item.id === productDetails.id)?.quantity ?? 0;
+  const minimumToAdd = Math.max(1, getMinimumQuantity(productDetails) - inCartQuantity);
+  const remainingStock = Math.max(0, getAvailableStock(productDetails) - inCartQuantity);
+  const canAddToCart = remainingStock >= minimumToAdd;
+  const cartCount = Math.max(minimumToAdd, Math.min(selectedQuantity ?? minimumToAdd, remainingStock));
 
 
 const relatedProducts = products
@@ -106,10 +102,11 @@ const relatedProducts = products
 
   return (
     <main className="product-details">
+      <Breadcrumb items={[{ label: "Shop", to: "/shop" }, { label: productDetails.title }]} />
       <section
         className="product-details__overview container"
       >
-        <div className="row g-4">
+        <div className="row g-3 g-lg-4">
           <div className="col-12 col-lg-6">
             <div className="product-gallery">
               <div
@@ -119,12 +116,9 @@ const relatedProducts = products
                   {productDetails.images.map((image, index) => (
                     <button
                       className={`product-gallery__thumbnail${
-                        index === imgIndex ? " is-active" : ""
+                        index === (selectedImage?.index ?? 0) ? " is-active" : ""
                       }`}
-                      onClick={() => {
-                        handleThumbnailClick(image);
-                        setImgIndex(index);
-                      }}
+                      onClick={() => setSelectedImage({ url: image, index })}
                       type="button"
                       key={image}
                     >
@@ -139,7 +133,7 @@ const relatedProducts = products
 
               <div className="product-gallery__main">
                 <img
-                  src={img ?? productDetails.thumbnail}
+                  src={selectedImage?.url ?? productDetails.thumbnail}
                   alt={productDetails.title}
                 />
               </div>
@@ -211,7 +205,7 @@ const relatedProducts = products
                   <div className="product-info__share d-flex align-items-center">
                     <strong>Share item:</strong>
                     <span className="product-info__socials d-flex align-items-center">
-                      <span className="product-info__social is-active">
+                      <span className="product-info__social">
                         <FacebookIcon />
                       </span>
                       <span className="product-info__social">
@@ -235,17 +229,17 @@ const relatedProducts = products
               <div className="product-info__cta d-flex align-items-center">
                 <div className="product-info__quantity d-flex align-items-center justify-content-between">
                   <button
-                    onClick={() => {
-                      setCartCount(cartCount > 1 ? cartCount - 1 : 1);
-                    }}
+                    type="button"
+                    disabled={!canAddToCart || cartCount <= minimumToAdd}
+                    onClick={() => setSelectedQuantity(cartCount - 1)}
                   >
                     <MinusIcon />
                   </button>
                   <span>{cartCount}</span>
                   <button
-                    onClick={() => {
-                      setCartCount(cartCount + 1);
-                    }}
+                    type="button"
+                    disabled={!canAddToCart || cartCount >= remainingStock}
+                    onClick={() => setSelectedQuantity(cartCount + 1)}
                   >
                     <PlusIcon />
                   </button>
@@ -254,6 +248,7 @@ const relatedProducts = products
                 <button
                   className="product-info__cart d-inline-flex align-items-center justify-content-center"
                   type="button"
+                  disabled={!canAddToCart}
                   onClick={(e) => {
                     e.preventDefault();
                     e.stopPropagation();
@@ -341,7 +336,7 @@ const relatedProducts = products
               </li>
               <li>
                 <CheckIcon />
-                One kilogram of quality fruit from Shopery Organics.
+                One kilogram of quality fruit from Zayt &amp; Field Organics.
               </li>
             </ul>
 
@@ -383,7 +378,7 @@ const relatedProducts = products
           </aside>
         </div>
       </section> */}
-      <section>
+      <section className="product-details__related">
         <div className="text-center">
           <SectionTitle title="Related Products" />
         </div>

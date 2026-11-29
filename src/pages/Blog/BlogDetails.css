@@ -18,7 +18,7 @@
 .blog-article__promotion::before { content: ""; position: absolute; z-index: -1; left: 50%; top: 50%; width: 77%; min-width: var(--article-promo-height); aspect-ratio: 1000 / 1319; background: url('/images/root-vegetables-black-background.jpg') center / cover; transform: translate(-50%, -50%) rotate(-90deg); }
 .blog-article__promotion h2 { color: var(--color-text-inverse); font-size: var(--font-size-h4); margin: var(--space-1) 0 var(--space-4); }
 .blog-article__promotion p { color: var(--gray-400); font-size: var(--font-size-sm); text-transform: uppercase; }
-.blog-article__promotion .shopery-button { font-size: var(--font-size-sm); min-height: var(--button-height-md); padding-inline: var(--space-8); }
+.blog-article__promotion .zayt-field-button { font-size: var(--font-size-sm); min-height: var(--button-height-md); padding-inline: var(--space-8); }
 .blog-article__discount { display: flex; flex-direction: column; align-items: center; justify-content: center; width: var(--article-discount-size); height: var(--article-discount-size); flex-shrink: 0; background: var(--color-bg-dark); border-radius: var(--radius-circle); }
 .blog-article__discount span { font-size: var(--font-size-sm); color: var(--gray-300); }
 .blog-article__discount span:first-child { text-transform: uppercase; font-size: var(--font-size-xs); }
@@ -31,8 +31,8 @@
 .blog-comments__list img { width: var(--space-10); height: var(--space-10); flex-shrink: 0; border-radius: var(--radius-circle); object-fit: cover; }
 .blog-comments__list .blog-comments__name { color: var(--color-text-strong); font-weight: var(--font-weight-medium); margin-bottom: var(--space-1); }
 .blog-comments__name span { color: var(--gray-400); font-weight: var(--font-weight-regular); }
-.blog-comments__list .shopery-button { margin-top: var(--space-4); font-size: var(--font-size-sm); min-height: var(--button-height-md); padding-inline: var(--space-8); }
+.blog-comments__list .zayt-field-button { margin-top: var(--space-4); font-size: var(--font-size-sm); min-height: var(--button-height-md); padding-inline: var(--space-8); }
 .blog-comments__empty { padding-block: var(--space-5); }
 @media (min-width: 992px) { .blog-details-page__sidebar { padding-left: var(--space-10); } }
 @media (max-width: 767.98px) { .blog-article__title { font-size: var(--font-size-h6); } .blog-article__promotion { padding: var(--space-6); background-position: 60% center; } .blog-article__promotion h2 { font-size: var(--font-size-h5); } .blog-article__body { font-size: var(--font-size-md); } }
-@media (max-width: 399.98px) { .blog-article__promotion { gap: var(--space-3); } .blog-article__promotion h2 { font-size: var(--font-size-h6); } .blog-article__promotion .shopery-button { padding-inline: var(--space-5); } }
+@media (max-width: 399.98px) { .blog-article__promotion { gap: var(--space-3); } .blog-article__promotion h2 { font-size: var(--font-size-h6); } .blog-article__promotion .zayt-field-button { padding-inline: var(--space-5); } }

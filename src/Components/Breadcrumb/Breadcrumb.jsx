@@ -1,9 +1,9 @@
 import { Link } from "react-router";
-import { shoperyIcons } from "../../data/data";
+import { zaytFieldIcons } from "../../data/zaytFieldIcons";
 import "./Breadcrumb.css";
 
-const HomeIcon = shoperyIcons.home;
-const ChevronIcon = shoperyIcons.breadcrumbNext;
+const HomeIcon = zaytFieldIcons.home;
+const ChevronIcon = zaytFieldIcons.breadcrumbNext;
 
 export default function Breadcrumb({ items }) {
   // let location= useLocation()

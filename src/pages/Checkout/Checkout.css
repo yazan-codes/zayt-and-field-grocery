@@ -1,5 +1,8 @@
 .checkout-page__content { padding-block: var(--space-8) var(--space-20); }
 .checkout-page__title { font-size: var(--font-size-h5); margin-bottom: var(--space-8); }
+.checkout-page__layout { display: grid; min-width: 0; gap: var(--space-6); align-items: start; }
+.checkout-page__steps, .checkout-summary { min-width: 0; }
+.checkout-page__submit .checkout-step__previous { min-height: var(--touch-target); }
 .checkout-step { border-bottom: 1px solid var(--color-border-light); }
 .checkout-step__toggle { display: flex; align-items: center; gap: var(--space-3); width: 100%; padding: var(--space-5) 0; text-align: left; color: var(--color-text-strong); font-size: var(--font-size-lg); font-weight: var(--font-weight-medium); }
 .checkout-step__toggle > svg { width: var(--space-6); height: var(--space-6); color: var(--color-text-subtle); flex-shrink: 0; }
@@ -36,6 +39,13 @@
 .checkout-summary__totals dd { margin: 0; color: var(--color-text-strong); font-weight: var(--font-weight-medium); }
 .checkout-summary__totals .checkout-summary__total { border: 0; padding-bottom: 0; font-size: var(--font-size-md); }
 .checkout-summary__total dd { font-size: var(--font-size-lg); font-weight: var(--font-weight-semibold); }
+
+@media (min-width: 992px) {
+  .checkout-page__layout { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+  .checkout-page__steps { grid-column: 1; grid-row: 1; }
+  .checkout-summary { grid-column: 2; grid-row: 1 / span 2; }
+  .checkout-page__submit { grid-column: 1; grid-row: 2; }
+}
 .checkout-summary__payment { margin-block: var(--space-6); }
 .checkout-summary__payment legend { margin-bottom: var(--space-4); }
 .checkout-summary__payment .form-check { margin-bottom: var(--space-2); }
@@ -45,5 +55,5 @@
   .checkout-summary__totals { padding-inline: var(--space-4); }
   .checkout-payment { padding: var(--space-4); }
   .checkout-payment__fields { padding-left: 0; }
-  .checkout-step .shopery-button { padding-inline: var(--space-5); }
+  .checkout-step .zayt-field-button { padding-inline: var(--space-5); }
 }

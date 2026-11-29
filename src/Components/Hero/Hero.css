@@ -1,46 +1,41 @@
 .hero {
-  padding: var(--space-8) 0 var(--space-12);
+  padding: var(--space-8) 0 var(--space-6);
   background: var(--color-bg-page);
 }
 
 .hero__banner {
   position: relative;
-  aspect-ratio: 1520 / 804;
-  min-height: 520px;
-  border-radius: var(--radius-none);
-  background: var(--color-bg-soft-green);
+  display: grid;
+  aspect-ratio: 3 / 1;
+  min-height: 320px;
+  border-radius: var(--radius-xl);
+  background: var(--color-brand-cream);
   isolation: isolate;
 }
 
 .hero__image {
   position: absolute;
-  inset: 0 0 0 42%;
+  inset: 0;
   z-index: -1;
-  background-image: url("/images/produce-basket-isolated-large.png");
-  background-position: center right;
-  background-repeat: no-repeat;
-  background-size: 92% auto;
-  transform: scaleX(-1);
-  transform-origin: center;
-  opacity: 0.95;
-  filter: saturate(1.08) contrast(1.05);
-  mix-blend-mode: multiply;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center right;
 }
 
 .hero__content {
   position: relative;
-  height: 100%;
-  min-height: 520px;
-  padding: var(--space-15) var(--space-8) var(--space-20);
+  margin: 0;
+  padding: var(--space-12) var(--space-8);
 }
 
 .hero__copy {
-  max-width: 540px;
+  max-width: var(--hero-copy-width);
 }
 
 .hero__eyebrow {
   margin-bottom: var(--space-3);
-  color: var(--color-primary);
+  color: var(--color-text-primary);
   font-size: var(--font-size-sm);
   font-weight: var(--font-weight-semibold);
   letter-spacing: 0.07em;
@@ -50,10 +45,10 @@
 
 .hero__title {
   margin-bottom: var(--space-5);
-  color: var(--color-text-strong);
-  font-size: clamp(2.25rem, 4.2vw, var(--font-size-h1));
-  font-weight: var(--font-weight-semibold);
-  line-height: 1.12;
+  color: var(--color-primary);
+  font-size: clamp(var(--font-size-h4), 4.2vw, var(--font-size-h1));
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-tight);
   letter-spacing: -0.02em;
 }
 
@@ -69,7 +64,7 @@
 }
 
 .hero__offer strong {
-  color: var(--color-warning);
+  color: var(--color-warning-text);
   font-weight: var(--font-weight-medium);
 }
 
@@ -86,8 +81,8 @@
   min-height: var(--button-height-md);
   padding: 0 var(--space-6);
   border-radius: var(--radius-pill);
-  background: var(--color-primary);
-  color: var(--color-text-inverse);
+  background: var(--color-brand-accent);
+  color: var(--color-action-text);
   font-size: var(--font-size-md);
   font-weight: var(--font-weight-semibold);
   transition: background-color 180ms ease, transform 180ms ease;
@@ -101,7 +96,7 @@
 
 .hero__cta:hover,
 .hero__cta:focus-visible {
-  background: var(--color-primary-hover);
+  background: var(--color-brand-accent-hover);
   color: var(--color-text-inverse);
 }
 
@@ -141,7 +136,7 @@
 .hero__features {
   position: relative;
   z-index: 2;
-  margin: -38px var(--space-6) 0;
+  margin: var(--space-6) 0 0;
   border-radius: var(--radius-md);
   background: var(--color-bg-page);
   box-shadow: var(--shadow-lg);
@@ -159,7 +154,7 @@
   flex: 0 0 auto;
   width: 32px;
   height: 32px;
-  color: var(--color-primary);
+  color: var(--color-text-primary);
 }
 
 .hero__feature h2 {
@@ -177,26 +172,24 @@
 }
 
 @media (max-width: 991.98px) {
-  .hero__banner,
   .hero__content {
+    padding: var(--space-8) var(--space-6);
+  }
+}
+
+@media (max-width: 767.98px) {
+  .hero__banner {
+    display: flex;
+    flex-direction: column-reverse;
     aspect-ratio: auto;
-    min-height: 480px;
+    min-height: auto;
   }
 
   .hero__image {
-    inset: 18% 0 0 34%;
-    background-position: bottom right;
-    background-size: 118% auto;
-    opacity: 0.34;
-  }
-
-  .hero__content {
-    padding: var(--space-12) var(--space-6) var(--space-20);
-  }
-
-  .hero__features {
-    margin-right: var(--space-3);
-    margin-left: var(--space-3);
+    position: static;
+    z-index: auto;
+    height: auto;
+    aspect-ratio: 16 / 9;
   }
 }
 
@@ -205,34 +198,12 @@
     padding-top: var(--space-4);
   }
 
-  .hero__banner,
   .hero__content {
-    min-height: 430px;
-  }
-
-  .hero__content {
-    padding: var(--space-10) var(--space-5) var(--space-20);
-  }
-
-  .hero__title {
-    font-size: 38px;
-  }
-
-  .hero__image {
-    inset: 36% 0 0 24%;
-    background-position: bottom right;
-    background-size: 112% auto;
-    opacity: 0.2;
-  }
-
-  .hero__offer {
-    font-size: var(--font-size-lg);
+    padding: var(--space-6) var(--space-3);
   }
 
   .hero__features {
-    margin-top: -24px;
-    margin-right: 0;
-    margin-left: 0;
+    margin-top: var(--space-4);
   }
 
   .hero__feature {

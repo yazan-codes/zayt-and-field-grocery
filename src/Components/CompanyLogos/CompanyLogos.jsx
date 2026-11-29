@@ -7,7 +7,6 @@ const companyLogos = [
     alt: "Steps logo",
     width: 82,
     height: 32,
-    isHighlighted: true,
   },
   {
     id: "mango",
@@ -50,14 +49,10 @@ function CompanyLogos() {
   return (
     <section className="company-logos">
       <div className="container company-logos__inner">
-        <div className=" row row-cols-2 row-cols-sm-3 row-cols-lg-6 g-5">
+        <div className="row row-cols-2 row-cols-sm-3 row-cols-lg-6 g-3 g-lg-5">
           {companyLogos.map((logo, index) => (
             <div key={logo.id} className="col">
-              <div
-                className={`company-logos__item  ${
-                  logo.isHighlighted ? " is-highlighted" : ""
-                }`}
-              >
+              <div className="company-logos__item">
                 <img
                   className="company-logos__image"
                   src={logo.src}

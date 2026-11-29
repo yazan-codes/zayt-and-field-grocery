@@ -5,19 +5,19 @@ import BlogSidebar from "../../Components/Blog/BlogSidebar";
 import BlogComments from "../../Components/Blog/BlogComments";
 import SocialButtons from "../../Components/SocialButtons/SocialButtons";
 import { blogPosts, formatBlogDate } from "../../data/blogData";
-import { shoperyIcons } from "../../data/data";
+import { zaytFieldIcons } from "../../data/zaytFieldIcons";
 import "../../styles/content-pages.css";
 import "./Blog.css";
 import "./BlogDetails.css";
 
-const ArrowIcon = shoperyIcons.next;
+const ArrowIcon = zaytFieldIcons.next;
 
 function BlogDetails() {
   const { id } = useParams();
   const post = blogPosts.find((item) => item.id === id);
   if (!post)
     return (
-      <main className="shopery-content-page">
+      <main className="zayt-field-content-page">
         <Breadcrumb
           items={[
             { label: "Blog", to: "/blog" },
@@ -27,14 +27,14 @@ function BlogDetails() {
         <div className="container blog-page__content">
           <h1 className="blog-article__title">Article not found</h1>
           <p className="my-4">This article is not available.</p>
-          <Link className="shopery-button" to="/blog">
+          <Link className="zayt-field-button" to="/blog">
             Back to Blog
           </Link>
         </div>
       </main>
     );
   return (
-    <main className="shopery-content-page blog-details-page">
+    <main className="zayt-field-content-page blog-details-page">
       <Breadcrumb
         items={[{ label: "Blog", to: "/blog" }, { label: "Single Blog" }]}
       />
@@ -92,7 +92,7 @@ function BlogDetails() {
                 <div>
                   <p>Summer Sales</p>
                   <h2>Fresh Fruit</h2>
-                  <Link className="shopery-button" to="/shop">
+                  <Link className="zayt-field-button" to="/shop">
                     Shop Now <ArrowIcon />
                   </Link>
                 </div>

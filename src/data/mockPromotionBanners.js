@@ -2,8 +2,8 @@ export const promotionBanners = [
   {
     id: "sale-of-month",
     variant: "countdown",
-    image: "/images/promo-sale-of-month.jpg",
-    imageAlt: "Fresh vegetables and fruit on a blue background",
+    image: "/images/zayt-field/promo-sale-of-month.webp",
+    imageAlt: "A wooden crate of seasonal vegetables on an olive green backdrop",
     eyebrow: "Best Deals",
     title: "Sale of the Month",
     detail: {
@@ -21,8 +21,8 @@ export const promotionBanners = [
   {
     id: "low-fat-meat",
     variant: "price",
-    image: "/images/promo-low-fat-meat.jpg",
-    imageAlt: "Raw fresh meat on a black stone board",
+    image: "/images/zayt-field/promo-low-fat-meat.webp",
+    imageAlt: "Lean beef cuts with rosemary on a dark wooden board",
     eyebrow: "85% Fat Free",
     title: "Low-Fat Meat",
     detail: {
@@ -36,8 +36,8 @@ export const promotionBanners = [
   {
     id: "fresh-fruit",
     variant: "discount",
-    image: "/images/promo-fresh-fruit.jpg",
-    imageAlt: "Fresh summer fruit in colorful cups on a yellow background",
+    image: "/images/zayt-field/promo-fresh-fruit.webp",
+    imageAlt: "A ceramic bowl of fresh summer fruit on a cream backdrop",
     eyebrow: "Summer Sale",
     title: "100% Fresh Fruit",
     detail: {

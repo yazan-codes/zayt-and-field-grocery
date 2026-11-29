@@ -1,17 +1,26 @@
 :root {
   /* Font family */
-  --font-primary: "Poppins", sans-serif;
+  --font-primary: Georgia, serif;
+  --font-brand: var(--font-primary);
 
   /* Brand colors */
-  --color-primary: #00b207;
-  --color-primary-hover: #2c742f;
-  --color-primary-soft: #84d187;
-  --color-primary-light: #e6f7e6;
+  --color-primary: #263d2c;
+  --color-primary-hover: #506b47;
+  --color-primary-soft: #a3b39a;
+  --color-primary-light: #e9eee6;
+  --color-brand-cream: #f7f3e8;
+  --color-brand-accent: #b9512f;
+  --color-brand-accent-hover: #993d22;
+  --color-action: var(--color-primary);
+  --color-action-hover: var(--color-primary-hover);
+  --color-action-text: var(--color-text-inverse);
 
   /* Secondary / accent colors */
   --color-warning: #FCC900;
+  --color-warning-text: var(--color-rating);
   --color-danger: #ea4b48;
-  --color-sale: #ea4b48;
+  --color-sale: var(--color-brand-accent);
+  --color-danger-light: rgb(234 75 72 / 10%);
   --color-rating: #ff8a00;
 
   /* Background colors */
@@ -24,16 +33,17 @@
   --color-text-strong: #1a1a1a;
   --color-text-default: #333333;
   --color-text-muted: #666666;
-  --color-text-subtle: #808080;
+  --color-text-subtle: var(--gray-500);
   --color-text-disabled: #b3b3b3;
   --color-text-inverse: #ffffff;
-  --color-text-primary: #00b207;
+  --color-text-on-dark: var(--gray-400);
+  --color-text-primary: var(--color-primary);
 
   /* Border colors */
   --color-border-light: #e6e6e6;
   --color-border-default: #cccccc;
   --color-border-strong: #b3b3b3;
-  --color-border-primary: #00b207;
+  --color-border-primary: var(--color-primary);
 
   /* Gray scale */
   --gray-900: #1a1a1a;
@@ -76,8 +86,8 @@
 
   /* Font weights */
   --font-weight-regular: 400;
-  --font-weight-medium: 500;
-  --font-weight-semibold: 600;
+  --font-weight-medium: var(--font-weight-regular);
+  --font-weight-semibold: var(--font-weight-bold);
   --font-weight-bold: 700;
 
   /* Line heights */
@@ -128,12 +138,17 @@
   --button-height-sm: 40px;
   --button-height-md: 45px;
   --button-height-lg: 51px;
+  --hero-copy-width: 596px;
+  --touch-target: 44px;
+  --product-card-mobile-media-height: 176px;
+  --product-gallery-mobile-image-height: 196px;
+  --product-gallery-tablet-width: 500px;
   --account-sidebar-width: 270px;
   --account-settings-avatar-size: 224px;
   --instagram-card-radius: 10px;
 
   /* Wishlist — Figma 460:42645 */
-  --font-wishlist: "Shopery Wishlist Poppins", var(--font-primary);
+  --font-wishlist: var(--font-primary);
   --color-wishlist-stock-bg: rgb(32 181 38 / 20%);
   --color-wishlist-unavailable-bg: rgb(234 75 72 / 20%);
   --wishlist-breadcrumb-overlay: linear-gradient(90deg, rgb(0 0 0 / 70%), transparent);
@@ -144,6 +159,7 @@
 
   /* Checkout, blog and information pages — local Figma reference */
   --page-breadcrumb-height: 120px;
+  --page-breadcrumb-mobile-height: 56px;
   --form-control-height: 49px;
   --shadow-contact-card: 0 0 56px rgb(0 38 3 / 8%);
   --blog-image-ratio: 424 / 324;
@@ -173,10 +189,16 @@
   --contact-map-height: 400px;
   --contact-intro-width: 486px;
 
+  /* FAQs and 404 — Figma 460:40356 / 460:39914 */
+  --faqs-heading-width: 532px;
+  --faqs-image-width: 741px;
+  --faqs-image-ratio: 741 / 808;
+  --not-found-content-width: 612px;
+
   /* Sign In and Create Account — Figma 460:40690 / 460:40661 */
   --auth-panel-width: 520px;
   --auth-options-height: 21px;
   --auth-checkbox-gap: 6px;
   --auth-input-line-height: 1.3;
-  --color-auth-button: #56ac59;
+  --color-auth-button: var(--color-action);
 }

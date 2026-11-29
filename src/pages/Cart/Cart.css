@@ -37,8 +37,8 @@
   /* min-height: var(--button-height-lg); */
   padding: var(--space-3) var(--space-5);
   border-radius: var(--radius-lg);
-  color: var(--color-text-inverse);
-  background-color: var(--color-primary);
+  color: var(--color-action-text);
+  background-color: var(--color-action);
   font-size: var(--font-size-sm);
   font-weight: var(--font-weight-semibold);
   line-height: var(--line-height-tight);
@@ -46,6 +46,7 @@
 
 .cart-empty__button:hover,
 .cart-empty__button:focus-visible {
+  color: var(--color-text-inverse);
   background-color: var(--color-primary-hover);
 }
 
@@ -162,10 +163,15 @@
   background-color: var(--color-bg-muted);
 }
 
-.cart-quantity button:hover,
+.cart-quantity button:hover:not(:disabled),
 .cart-quantity button:focus-visible {
-  color: var(--color-primary);
+  color: var(--color-text-primary);
   background-color: var(--color-primary-light);
+}
+
+.cart-quantity button:disabled {
+  color: var(--color-text-disabled);
+  cursor: not-allowed;
 }
 
 .cart-quantity button:focus-visible,
@@ -334,8 +340,8 @@
   margin-top: var(--space-5);
   padding: var(--space-3) var(--space-6);
   border-radius: var(--radius-pill);
-  color: var(--color-text-inverse);
-  background-color: var(--color-primary);
+  color: var(--color-action-text);
+  background-color: var(--color-action);
   font-size: var(--font-size-md);
   font-weight: var(--font-weight-semibold);
   line-height: var(--line-height-tight);
@@ -343,6 +349,7 @@
 
 .cart-summary__checkout:hover,
 .cart-summary__checkout:focus-visible {
+  color: var(--color-text-inverse);
   background-color: var(--color-primary-hover);
 }
 
@@ -424,7 +431,7 @@
   .cart-table__product {
     display: flex !important;
     align-items: center;
-    padding-right: var(--space-8) !important;
+    padding-right: calc(var(--touch-target) + var(--space-2)) !important;
     border-bottom: 1px solid var(--color-border-light);
     text-align: left !important;
   }
@@ -438,9 +445,14 @@
     position: absolute;
     top: var(--space-4);
     right: 0;
-    width: var(--space-6) !important;
+    width: var(--touch-target) !important;
     min-height: 0 !important;
     padding: 0 !important;
+  }
+
+  .cart-table__remove {
+    width: var(--touch-target);
+    height: var(--touch-target);
   }
 
   .cart-table-card__actions,

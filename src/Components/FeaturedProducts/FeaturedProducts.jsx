@@ -8,10 +8,9 @@ function FeaturedProducts({ productShow, topRated, hotDeals, bestSeller }) {
       <div className=" text-center pt-5">
         <SectionTitle title="Featured Products" />
       </div>
-      <ProductShowcase productShow={productShow} />
-      {/* ??????????????? */}
+      <ProductShowcase productShow={productShow} fourColumns />
       <div className="container pb-5">
-        <div className="row row-cols-1 row-cols-md-2 row-cols-lg-3 row-cols-xl-4 gx-3 gy-4  ">
+        <div className="row row-cols-1 row-cols-md-2 row-cols-lg-3 gx-3 gy-4">
           <div className="col">
             <ProductSection title="Hot Deals" products={hotDeals} />
           </div>
@@ -20,9 +19,6 @@ function FeaturedProducts({ productShow, topRated, hotDeals, bestSeller }) {
           </div>
           <div className="col">
             <ProductSection title="Best Seller" products={bestSeller} />
-          </div>
-          <div className="col d-none d-xl-block">
-            <div style={{ height: "400px", backgroundColor: "red" }}></div>
           </div>
         </div>
       </div>

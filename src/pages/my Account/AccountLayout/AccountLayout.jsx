@@ -1,9 +1,23 @@
-import { Outlet, useMatch } from 'react-router'
+import { useContext } from 'react';
+import { Navigate, Outlet, useMatch, useParams } from 'react-router';
 import AccountSidebar from '../../../Components/AccountSidebar/AccountSidebar';
 import './AccountLayout.css';
 import Breadcrumb from '../../../Components/Breadcrumb/Breadcrumb';
+import { AuthContext } from '../../../context/Context';
 
 function AccountLayout() {
+  const { user } = useContext(AuthContext);
+  const { id } = useParams();
+  const match = useMatch("/account/:id/:section?/:orderId?");
+
+  if (user?.id == null) {
+    return <Navigate to="/login" replace />;
+  }
+
+  const accountPath = `/account/${encodeURIComponent(user.id)}`;
+  if (id !== String(user.id)) {
+    return <Navigate to={accountPath} replace />;
+  }
 
   const sectionLabels = {
     orders: "Your Orders",
@@ -11,9 +25,7 @@ function AccountLayout() {
     notification: "Notifications",
     setting: "Settings",
   };
-  const match = useMatch("/account/:id/:section?/:orderId?");
-  const { id, section, orderId } = match?.params ?? {};
-  const accountPath = `/account/${encodeURIComponent(id)}`;
+  const { section, orderId } = match?.params ?? {};
 
   const items = [{ label: "Account", to: accountPath }];
 

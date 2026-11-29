@@ -6,6 +6,7 @@ import BlogCard from "../../Components/Blog/BlogCard";
 import BlogSidebar from "../../Components/Blog/BlogSidebar";
 import Pagination from "../../Components/Pagination/Pagination";
 import { blogPosts } from "../../data/blogData";
+import useDesktopLayout from "../../hooks/useDesktopLayout";
 import "../../styles/content-pages.css";
 import "./Blog.css";
 
@@ -17,7 +18,10 @@ const pageSize = 10;
 
 function Blog() {
   const [params, setParams] = useSearchParams();
-  const [filterOpen, setFilterOpen] = useState(true);
+  const isDesktop = useDesktopLayout();
+  const [desktopFiltersOpen, setDesktopFiltersOpen] = useState(true);
+  const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
+  const filterOpen = isDesktop ? desktopFiltersOpen : mobileFiltersOpen;
   const query = (params.get("query") || "").toLowerCase();
   const category = params.get("category");
   const tag = params.get("tag");
@@ -51,16 +55,19 @@ function Blog() {
   
   
   return (
-    <main className="shopery-content-page blog-page">
+    <main className="zayt-field-content-page blog-page">
       <Breadcrumb items={[{ label: "Blog" }]} />
       <div className="container blog-page__content">
         <ShopToolbar
           variant="blog"
-          resultCount={posts.length}
+          NumberResults={posts.length}
           sortOptions={sortOptions}
           sortValue={sort}
           onSortChange={(event) => updateParam("sort", event.target.value)}
-          onFilterClick={() => setFilterOpen((open) => !open)}
+          onFilterClick={() => {
+            const setFilterOpen = isDesktop ? setDesktopFiltersOpen : setMobileFiltersOpen;
+            setFilterOpen((open) => !open);
+          }}
           filterPanelId="blog-filters"
           isFilterOpen={filterOpen}
         />

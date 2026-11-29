@@ -29,14 +29,16 @@
 
 .register-panel__eye {
   top: calc(var(--form-control-height) / 2);
-  right: var(--space-4);
-  width: var(--space-5);
-  height: var(--space-5);
+  right: var(--space-1);
+  width: var(--touch-target);
+  height: var(--touch-target);
   transform: translateY(-50%);
   color: var(--color-text-strong);
 }
 
-.register-panel__eye svg { width: 100%; height: 100%; }
+.register-panel__eye svg { width: var(--space-5); height: var(--space-5); }
+.register-panel__eye:hover { color: var(--color-text-primary); }
+.register-panel__eye:focus-visible { outline-offset: -2px; border-radius: var(--radius-sm); }
 
 .register-panel__error {
   margin-top: var(--space-1);
@@ -89,7 +91,7 @@
   color: var(--color-text-strong);
 }
 
-.register-panel__switch a:hover { color: var(--color-primary); }
+.register-panel__switch a:hover { color: var(--color-text-primary); }
 
 .register-panel button:focus-visible,
 .register-panel a:focus-visible {
