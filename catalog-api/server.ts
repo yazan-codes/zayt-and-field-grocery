@@ -2,9 +2,10 @@ import { createServer } from "node:http";
 import { Service } from "json-server/lib/service.js";
 import { Low, Memory } from "lowdb";
 import catalog from "./catalog.json" with { type: "json" };
+import demoAccount from "./demo-account.json" with { type: "json" };
 
-const service = new Service(new Low(new Memory(), catalog));
-const resources = new Set(["products", "categories"]);
+const service = new Service(new Low(new Memory(), { ...catalog, "demo-account": demoAccount }));
+const resources = new Set(["products", "categories", "demo-account"]);
 
 const server = createServer((request, response) => {
   const resource = (request.url ?? "/").split("?", 1)[0].slice(1);

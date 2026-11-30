@@ -19,6 +19,9 @@ function Login() {
     setErrorUser,
     loadingUser,
     errorServer,
+    startDemoAccount,
+    loadingDemoAccount,
+    demoAccountError,
   } = useContext(AuthContext);
 
 
@@ -148,14 +151,23 @@ function Login() {
             <button
               className="zayt-field-button login-panel__button w-100"
               type="submit"
-              disabled={loadingUser}
+              disabled={loadingUser || loadingDemoAccount}
             >
               {loadingUser ? "Logging in..." : "Login"}
             </button>
             <p className="login-panel__switch text-center">
-              Don’t have account? <Link to="/register">Register</Link>
+              Don’t have account? <Link to="/register" state={state}>Register</Link>
             </p>
           </form>
+          <button
+            className="zayt-field-button zayt-field-button--outline w-100 mt-3"
+            type="button"
+            disabled={loadingUser || loadingDemoAccount}
+            onClick={() => startDemoAccount(state?.returnToCheckout === true)}
+          >
+            {loadingDemoAccount ? "Opening demo account..." : "Try Demo Account"}
+          </button>
+          {demoAccountError && <p className="login-panel__status" role="status">{demoAccountError}</p>}
         </section>
       </main>
     </div>

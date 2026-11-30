@@ -40,7 +40,7 @@ const paymentMethods = [
 
 function Checkout() {
   const { cartItems = [], setCartItems } = useContext(Category_Product_Context);
-  const { user } = useContext(AuthContext);
+  const { user, isDemoAccount, accountFetch } = useContext(AuthContext);
   const userId = user?.id == null ? null : String(user.id);
   const [status, setStatus] = useState("");
   const [openSection, setOpenSection] = useState("address");
@@ -158,7 +158,7 @@ function Checkout() {
         discount: 0,
         items: orderItems,
       };
-      const response = await fetch(`${API_BASE_URL}/orders`, {
+      const response = await accountFetch("/orders", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(order),
@@ -192,6 +192,9 @@ function Checkout() {
 
       <div className="container checkout-page__content">
         <h1 className="checkout-page__title">Checkout</h1>
+        {isDemoAccount && (
+          <p className="zayt-field-form-status mb-3">Demo checkout. Orders stay in this browser session.</p>
+        )}
         {placedOrder ? (
           <div className="text-center py-5">
             <h2 className="checkout-page__heading">Order placed</h2>

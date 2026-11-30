@@ -1,0 +1,75 @@
+{
+  "user": {
+    "id": "demo-shopper",
+    "firstName": "Demo",
+    "lastName": "Shopper",
+    "email": "demo@example.com",
+    "phone": "202-555-0147",
+    "defaultAddressId": "demo-home",
+    "notificationSettings": {
+      "orderUpdates": true,
+      "deliveryUpdates": true,
+      "emailOffers": false,
+      "smsUpdates": false
+    }
+  },
+  "addresses": [
+    {
+      "id": "demo-home",
+      "userId": "demo-shopper",
+      "label": "Home",
+      "firstName": "Demo",
+      "lastName": "Shopper",
+      "company": "",
+      "street": "123 Demo Lane",
+      "city": "Springfield",
+      "zipCode": "62701",
+      "email": "demo@example.com",
+      "phone": "202-555-0147",
+      "country": "United States",
+      "state": "Illinois"
+    }
+  ],
+  "orders": [
+    {
+      "id": "DEMO-1001",
+      "userId": "demo-shopper",
+      "date": "2026-07-15T12:00:00.000Z",
+      "status": "Completed",
+      "paymentMethod": "Cash on Delivery",
+      "deliveryInstructions": "",
+      "shippingAddress": {
+        "name": "Demo Shopper",
+        "street": "123 Demo Lane",
+        "city": "Springfield",
+        "state": "Illinois",
+        "country": "United States",
+        "zipCode": "62701",
+        "email": "demo@example.com",
+        "phone": "202-555-0147"
+      },
+      "billingAddress": {
+        "name": "Demo Shopper",
+        "street": "123 Demo Lane",
+        "city": "Springfield",
+        "state": "Illinois",
+        "country": "United States",
+        "zipCode": "62701",
+        "email": "demo@example.com",
+        "phone": "202-555-0147"
+      },
+      "shipping": 0,
+      "discount": 0,
+      "items": [
+        {
+          "productId": "1",
+          "name": "Organic Green Apples",
+          "size": "",
+          "image": "/images/zayt-field/products/01.webp",
+          "price": 4.69,
+          "quantity": 2
+        }
+      ]
+    }
+  ]
+}

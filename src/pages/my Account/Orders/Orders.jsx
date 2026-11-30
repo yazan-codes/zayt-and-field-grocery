@@ -1,5 +1,5 @@
-import { API_BASE_URL } from "../../../data/apiBaseUrl";
-import { useEffect, useState } from "react";
+import { useContext, useEffect, useState } from "react";
+import { AuthContext } from "../../../context/Context";
 import { Link, useParams } from "react-router";
 import { calculateOrderTotals } from "../../../data/orderPricing";
 import { resolveProductImage } from "../../../data/productImages.js";
@@ -15,6 +15,7 @@ function OrderStatus({ status }) {
 
 function Orders() {
   const { id: userId } = useParams();
+  const { accountFetch } = useContext(AuthContext);
   const [orderResult, setOrderResult] = useState(null);
   const result = orderResult?.userId === userId ? orderResult : null;
   const orders = result?.orders?.map((order) => ({
@@ -33,7 +34,7 @@ function Orders() {
       try {
         const filter = { userId: { eq: userId } };
         const query = new URLSearchParams({ _where: JSON.stringify(filter), _sort: "-date" });
-        const response = await fetch(`${API_BASE_URL}/orders?${query}`);
+        const response = await accountFetch(`/orders?${query}`);
         if (!response.ok) throw new Error("Could not load your orders");
         const orders = await response.json();
         if (!ignoreResponse) setOrderResult({ userId, orders });
@@ -44,7 +45,7 @@ function Orders() {
 
     fetchOrders();
     return () => { ignoreResponse = true; };
-  }, [userId]);
+  }, [userId, accountFetch]);
 
   return (
     <section className="account-orders w-100">

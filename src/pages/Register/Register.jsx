@@ -1,17 +1,20 @@
 import { API_BASE_URL } from "../../data/apiBaseUrl";
-import { Link, useNavigate } from "react-router";
+import { Link, useLocation, useNavigate } from "react-router";
 import Breadcrumb from "../../Components/Breadcrumb/Breadcrumb";
 import FormField from "../../Components/Forms/FormField";
 import { zaytFieldIcons } from "../../data/zaytFieldIcons";
 import "../../styles/content-pages.css";
 import "./Register.css";
-import { useRef, useState } from "react";
+import { useContext, useRef, useState } from "react";
+import { AuthContext } from "../../context/Context";
 import { v4 as uuidv4 } from "uuid";
 import { toast } from "react-toastify";
 import { toastIcons } from "../../data/toastIcons.js";
 
 function Register() {
   const EyeIcon = zaytFieldIcons.quickView;
+  const { state } = useLocation();
+  const { startDemoAccount, loadingDemoAccount, demoAccountError } = useContext(AuthContext);
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmation, setShowConfirmation] = useState(false);
 
@@ -127,7 +130,7 @@ function Register() {
 
   function handleSubmitRegster(e){
     e.preventDefault();
-    if (submitting.current) return;
+    if (submitting.current || loadingDemoAccount) return;
     setisFieldsComplete(true);
     setRegisterSuccess(false);
     seterrorServerRegister(false);
@@ -343,14 +346,23 @@ function Register() {
               <button
                 className="zayt-field-button register-panel__button w-100"
                 type="submit"
-                disabled={loadingRegister}
+                disabled={loadingRegister || loadingDemoAccount}
               >
                 {loadingRegister ? "Creating account..." : "Create Account"}
               </button>
               <p className="register-panel__switch text-center">
-                Already have account <Link to="/login">Login</Link>
+                Already have account <Link to="/login" state={state}>Login</Link>
               </p>
             </form>
+            <button
+              className="zayt-field-button zayt-field-button--outline w-100 mt-3"
+              type="button"
+              disabled={loadingRegister || loadingDemoAccount}
+              onClick={() => startDemoAccount(state?.returnToCheckout === true)}
+            >
+              {loadingDemoAccount ? "Opening demo account..." : "Try Demo Account"}
+            </button>
+            {demoAccountError && <p className="register-panel__error" role="status">{demoAccountError}</p>}
           </section>
         </main>
       </div>

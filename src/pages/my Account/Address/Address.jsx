@@ -1,4 +1,3 @@
-import { API_BASE_URL } from "../../../data/apiBaseUrl";
 import AddressForm from "./AddressForm";
 import "./Address.css";
 import { useContext, useEffect, useState } from "react";
@@ -9,7 +8,7 @@ import { toastIcons } from "../../../data/toastIcons.js";
 
 function Address({ checkout = false, selectedAddressId = null, onSelectAddress }) {
 
-  let { user, setUser } = useContext(AuthContext);
+  let { user, setUser, accountFetch } = useContext(AuthContext);
   let [onShow, setOnShow] = useState(false);
   let [data, setData] = useState({
     id: uuidv4(),
@@ -51,7 +50,7 @@ function Address({ checkout = false, selectedAddressId = null, onSelectAddress }
       setSavingAddress(true);
       setAddAddressError("");
       try {
-        const response = await fetch(`${API_BASE_URL}/addresses`, {
+        const response = await accountFetch("/addresses", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ ...params, userId }),
@@ -99,7 +98,7 @@ function Address({ checkout = false, selectedAddressId = null, onSelectAddress }
     setDeleteAddressError("");
     setDefaultAddressError("");
     try {
-      const response = await fetch(`${API_BASE_URL}/addresses/${encodeURIComponent(addresId)}`, {
+      const response = await accountFetch(`/addresses/${encodeURIComponent(addresId)}`, {
         method: "DELETE",
       });
       if (!response.ok && response.status !== 404) {
@@ -133,7 +132,7 @@ function Address({ checkout = false, selectedAddressId = null, onSelectAddress }
     setEditAddressError("");
     const { id, ...fields } = editAddres;
     try {
-      const response = await fetch(`${API_BASE_URL}/addresses/${encodeURIComponent(id)}`, {
+      const response = await accountFetch(`/addresses/${encodeURIComponent(id)}`, {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(fields),
@@ -162,7 +161,7 @@ function Address({ checkout = false, selectedAddressId = null, onSelectAddress }
   }
 
   async function saveDefaultAddress(addresId) {
-    const response = await fetch(`${API_BASE_URL}/users/${encodeURIComponent(userId)}`, {
+    const response = await accountFetch(`/users/${encodeURIComponent(userId)}`, {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ defaultAddressId: addresId }),
@@ -206,7 +205,7 @@ function Address({ checkout = false, selectedAddressId = null, onSelectAddress }
 
       setLoding(true);
       try {
-        let response = await fetch(`${API_BASE_URL}/addresses`);
+        let response = await accountFetch("/addresses");
         if (!response.ok) {
           throw new Error("Failed to load addresses");
         }
@@ -226,7 +225,7 @@ function Address({ checkout = false, selectedAddressId = null, onSelectAddress }
     return () => {
       ignoreResponse = true;
     };
-  }, [userId]);
+  }, [userId, accountFetch]);
 
   
 

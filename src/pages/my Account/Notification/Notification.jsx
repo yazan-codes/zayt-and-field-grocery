@@ -1,6 +1,5 @@
 import { useContext, useState } from "react";
 import { AuthContext } from "../../../context/Context";
-import { API_BASE_URL } from "../../../data/apiBaseUrl";
 import { toast } from "react-toastify";
 import { toastIcons } from "../../../data/toastIcons.js";
 import "../Setting/Setting.css";
@@ -13,7 +12,7 @@ const preferenceOptions = [
 ];
 
 function Notification() {
-  const { user, setUser } = useContext(AuthContext);
+  const { user, setUser, accountFetch } = useContext(AuthContext);
   const [preferences, setPreferences] = useState(() => user.notificationSettings ?? {});
   const [saving, setSaving] = useState(false);
   const [status, setStatus] = useState("");
@@ -24,7 +23,7 @@ function Notification() {
     setSaving(true);
     setStatus("");
     try {
-      const response = await fetch(`${API_BASE_URL}/users/${encodeURIComponent(user.id)}`, {
+      const response = await accountFetch(`/users/${encodeURIComponent(user.id)}`, {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ notificationSettings: preferences }),

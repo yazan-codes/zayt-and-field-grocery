@@ -1,4 +1,3 @@
-import { API_BASE_URL } from "../../../data/apiBaseUrl";
 import { useContext, useState } from "react";
 import FormField from "../../../Components/Forms/FormField";
 import { zaytFieldIcons } from "../../../data/zaytFieldIcons";
@@ -12,7 +11,7 @@ function Setting() {
   const EyeIcon = zaytFieldIcons.quickView;
   const DeleteIcon = zaytFieldIcons.delete;
 
-  const { user, setUser, handleLogout } = useContext(AuthContext);
+  const { user, setUser, handleLogout, isDemoAccount, accountFetch } = useContext(AuthContext);
 
   // منطق تغيير بيانات المستخدم
 
@@ -35,7 +34,7 @@ function Setting() {
     setLodingSaveChange(true);
     setErrorServerSaveChange("");
     try {
-      let response = await fetch(`${API_BASE_URL}/users/${user.id}`, {
+      let response = await accountFetch(`/users/${user.id}`, {
         method: "PATCH",
         headers: {
           "Content-Type": "application/json",
@@ -103,7 +102,7 @@ function Setting() {
 
   async function handleChangePassword(e) {
     e.preventDefault();
-    if (lodingChangePassword) return;
+    if (lodingChangePassword || isDemoAccount) return;
 
     setPasswordChangeSubmitted(true);
     setWrongPassword(false);
@@ -126,7 +125,7 @@ function Setting() {
     } else {
       setLodingChangePassword(true);
       try {
-        const response = await fetch(`${API_BASE_URL}/users/${user.id}`, {
+        const response = await accountFetch(`/users/${user.id}`, {
           method: "PATCH",
           headers: {
             "Content-Type": "application/json",
@@ -159,12 +158,12 @@ function Setting() {
   let [lodingDeleteAccount, setLodingDeleteAccount] = useState(false);
 
   async function handleDeleteAccount() {
-    if (lodingDeleteAccount) return;
+    if (lodingDeleteAccount || isDemoAccount) return;
 
     setErrorServerDeleteAccount("");
     setLodingDeleteAccount(true);
     try {
-      const response = await fetch(`${API_BASE_URL}/users/${user.id}`, {
+      const response = await accountFetch(`/users/${user.id}`, {
         method: "DELETE",
       });
       if (!response.ok) {
@@ -194,6 +193,9 @@ function Setting() {
           <h1 id="account-settings-title">Account Settings</h1>
         </header>
         <div className="account-settings__body">
+          {isDemoAccount && (
+            <p className="zayt-field-form-status mt-0">Demo profile. Changes are saved in this browser session.</p>
+          )}
           <form
             className="row g-4 align-items-center"
             onSubmit={handleSubmitSaveChange}
@@ -231,6 +233,7 @@ function Setting() {
                   value={formDataUser.email}
                   placeholder="Email"
                   autoComplete="email"
+                  disabled={isDemoAccount}
                   onChange={(e) => handleFromDataUser("email", e.target.value)}
                 />
                 <FormField
@@ -240,6 +243,7 @@ function Setting() {
                   value={formDataUser.phone}
                   placeholder="Phone number"
                   autoComplete="tel"
+                  disabled={isDemoAccount}
                   onChange={(e) => handleFromDataUser("phone", e.target.value)}
                 />
               </div>
@@ -284,6 +288,9 @@ function Setting() {
           <h2 id="change-password-title">Change Password</h2>
         </header>
         <div className="account-settings__body">
+          {isDemoAccount && (
+            <p className="zayt-field-form-status mt-0">This demo account uses one-click sign-in.</p>
+          )}
           <form
             className="row g-3"
             id="change-password-group"
@@ -301,7 +308,7 @@ function Setting() {
                   placeholder="Password"
                   autoComplete="current-password"
                   required
-                  disabled={lodingChangePassword}
+                  disabled={lodingChangePassword || isDemoAccount}
                   className={
                     currentPasswordError
                       ? "account-settings__field--invalid"
@@ -314,6 +321,7 @@ function Setting() {
                 <button
                   type="button"
                   className="account-settings__eye d-inline-flex align-items-center justify-content-center"
+                  disabled={isDemoAccount}
                 >
                   <EyeIcon />
                 </button>
@@ -333,7 +341,7 @@ function Setting() {
                   placeholder="Password"
                   autoComplete="new-password"
                   required
-                  disabled={lodingChangePassword}
+                  disabled={lodingChangePassword || isDemoAccount}
                   className={
                     newPasswordError ? "account-settings__field--invalid" : ""
                   }
@@ -344,6 +352,7 @@ function Setting() {
                 <button
                   type="button"
                   className="account-settings__eye d-inline-flex align-items-center justify-content-center"
+                  disabled={isDemoAccount}
                 >
                   <EyeIcon />
                 </button>
@@ -363,7 +372,7 @@ function Setting() {
                   placeholder="Password"
                   autoComplete="new-password"
                   required
-                  disabled={lodingChangePassword}
+                  disabled={lodingChangePassword || isDemoAccount}
                   className={
                     confirmPasswordError
                       ? "account-settings__field--invalid"
@@ -379,6 +388,7 @@ function Setting() {
                 <button
                   type="button"
                   className="account-settings__eye d-inline-flex align-items-center justify-content-center"
+                  disabled={isDemoAccount}
                 >
                   <EyeIcon />
                 </button>
@@ -394,7 +404,7 @@ function Setting() {
             type="submit"
             form="change-password-group"
             className="account-settings__button zayt-field-button mt-4"
-            disabled={lodingChangePassword}
+            disabled={lodingChangePassword || isDemoAccount}
           >
             {lodingChangePassword ? "Changing password..." : "Change Password"}
           </button>
@@ -410,6 +420,7 @@ function Setting() {
         className="account-settings__delete"
       >
         <h2 id="delete-account-title">Delete Account</h2>
+        {isDemoAccount && <p className="zayt-field-form-status">Log out to reset your demo account.</p>}
         <p className="mt-3">Would you like to delete your account?</p>
         <p className="mt-2">
           Deleting your account will remove all the order details associated
@@ -418,7 +429,7 @@ function Setting() {
         <button
           type="button"
           className="account-settings__delete-button mt-3"
-          disabled={lodingDeleteAccount}
+          disabled={lodingDeleteAccount || isDemoAccount}
           onClick={() => {
             setErrorServerDeleteAccount("");
             setShowDeleteConfirmation(true);
