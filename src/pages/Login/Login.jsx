@@ -155,19 +155,19 @@ function Login() {
             >
               {loadingUser ? "Logging in..." : "Login"}
             </button>
-            <p className="login-panel__switch text-center">
+            <p className="login-panel__switch text-center mb-0">
               Don’t have account? <Link to="/register" state={state}>Register</Link>
             </p>
+            <button
+              className="zayt-field-button zayt-field-button--demo d-flex mx-auto mt-2"
+              type="button"
+              disabled={loadingUser || loadingDemoAccount}
+              onClick={() => startDemoAccount(state?.returnToCheckout === true)}
+            >
+              {loadingDemoAccount ? "Opening demo account..." : "Try Demo Account"}
+            </button>
+            {demoAccountError && <p className="login-panel__status" role="status">{demoAccountError}</p>}
           </form>
-          <button
-            className="zayt-field-button zayt-field-button--demo d-flex mx-auto mt-2"
-            type="button"
-            disabled={loadingUser || loadingDemoAccount}
-            onClick={() => startDemoAccount(state?.returnToCheckout === true)}
-          >
-            {loadingDemoAccount ? "Opening demo account..." : "Try Demo Account"}
-          </button>
-          {demoAccountError && <p className="login-panel__status" role="status">{demoAccountError}</p>}
         </section>
       </main>
     </div>
