@@ -160,7 +160,7 @@ function Login() {
             </p>
           </form>
           <button
-            className="zayt-field-button zayt-field-button--outline w-100 mt-3"
+            className="zayt-field-button zayt-field-button--demo d-flex mx-auto mt-2"
             type="button"
             disabled={loadingUser || loadingDemoAccount}
             onClick={() => startDemoAccount(state?.returnToCheckout === true)}

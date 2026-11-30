@@ -55,4 +55,23 @@
 .zayt-field-button:focus-visible { outline: 2px solid var(--color-primary-hover); outline-offset: var(--space-1); }
 .zayt-field-button svg { width: var(--space-5); height: var(--space-5); }
 .zayt-field-button--outline { background: var(--color-bg-page); color: var(--color-text-primary); border-color: var(--color-action); }
+
+.zayt-field-button--demo {
+  width: fit-content;
+  min-height: var(--button-height-sm);
+  padding: var(--space-2) var(--space-4);
+  border-color: var(--color-border-light);
+  background-color: var(--color-bg-soft-green);
+  color: var(--color-text-primary);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-tight);
+}
+
+.zayt-field-button--demo:hover {
+  border-color: var(--color-primary-soft);
+  background-color: var(--color-primary-light);
+  color: var(--color-text-primary);
+}
+
 .zayt-field-form-status { margin-top: var(--space-4); font-size: var(--font-size-sm); color: var(--color-text-muted); }
